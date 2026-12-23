@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A.F. Cost website sample</title>
+<meta name="claude:search" content="A website proposal page made for A.F. Cost &amp; Sons, a home service business. It has a drag-to-compare view of the current site and the new version, a working sample homepage with a step-by-step request form and a town checker, and a list of issues found on the current site.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--main:#77202c;--acc:#17837f;--soft:#f6ebec;
+--bg:light-dark(#ffffff,#111315);--ink:light-dark(#1b1e21,#eceef0);--mute:light-dark(#5a6168,#a7adb3);
+--band2:light-dark(var(--soft),#1a1d20);--line:light-dark(#dde1e5,#2c3034);--card:light-dark(#fff,#1c1f22);--hero:light-dark(var(--main),#2c0a10);
+--hf:"Zilla Slab",system-ui,sans-serif;--bf:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--bf);overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--hf);font-weight:700;line-height:1.06;margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.band{padding-block:clamp(36px,6vw,84px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.sec-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 28px;margin-bottom:26px}
+.sec-h h2{font-size:clamp(28px,3.6vw,42px);max-width:20ch}
+.sec-h p{margin:0;color:var(--mute);max-width:50ch}
+
+/* top */
+.top{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:10px max(5vw,16px);background:var(--hero);color:#fff;border-bottom:1px solid rgba(255,255,255,.14)}
+.top b{font-family:var(--hf);font-size:15px}
+.top span{font-size:13px;opacity:.78}
+.top nav{margin-left:auto;display:flex;gap:4px}
+.top nav a{font-size:14px;text-decoration:none;padding:6px 10px;border-radius:5px}
+.top nav a:hover{background:rgba(255,255,255,.12)}
+@media(max-width:700px){.top nav{display:none}}
+
+/* hero */
+.hero{background:var(--hero);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,5vw,64px);align-items:center}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;opacity:.82;margin-bottom:18px}
+.meta span+span::before{content:"\00B7";margin-right:14px}
+.hero h1{font-size:clamp(34px,4.8vw,54px);max-width:17ch}
+.hero p.lead{font-size:17px;max-width:54ch;opacity:.92;margin:18px 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid currentColor;transition:transform .15s ease}
+.btn.solid{background:#fff;color:var(--main);border-color:#fff}
+.btn:hover{transform:translateY(-2px)}
+.facts{display:flex;flex-wrap:wrap;gap:22px 36px;margin-top:34px;padding-top:22px;border-top:1px solid rgba(255,255,255,.2)}
+.facts div{display:flex;flex-direction:column}
+.facts b{font-family:var(--hf);font-size:clamp(26px,3vw,34px);line-height:1}
+.facts span{font-size:13px;opacity:.8;margin-top:4px}
+.art{position:relative;justify-self:center;width:100%;max-width:520px}
+
+/* phone (stamp art) */
+.phone{margin:0 auto;width:min(290px,78%);aspect-ratio:9/18.5;background:#0f1113;border-radius:42px;padding:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55),inset 0 0 0 2px #2c3034;position:relative}
+.phone::before{content:"";position:absolute;top:18px;left:50%;width:80px;height:22px;margin-left:-40px;background:#0f1113;border-radius:12px;z-index:2}
+.screen{height:100%;border-radius:31px;background:#fff;color:#1c1f22;overflow:hidden;display:flex;flex-direction:column;font-size:13px}
+.ph-top{display:flex;justify-content:space-between;padding:14px 22px 6px;font-weight:600;font-size:12px}
+.mob{flex:1;display:flex;flex-direction:column;gap:9px;padding:8px 14px 16px}
+.mob-nav{display:flex;justify-content:space-between;align-items:center;padding:4px 0 10px;border-bottom:1px solid #e6e8eb}
+.mob-nav b{font-family:var(--hf);font-size:15px;color:#77202c;line-height:1.15}
+.mob-nav i{width:20px;height:12px;flex:none;border-block:2px solid #41474d;position:relative}
+.mob-nav i::after{content:"";position:absolute;left:0;right:0;top:3px;border-top:2px solid #41474d}
+.mob-h{font-family:var(--hf);font-weight:700;font-size:21px;line-height:1.1;margin:6px 0 2px;color:#14171a}
+.mob-call,.mob-req{position:relative;display:flex;justify-content:center;align-items:center;min-height:44px;border-radius:8px;font-weight:600;text-decoration:none}
+.mob-call{background:#17837f;color:#fff}
+.mob-req{border:2px solid #77202c;color:#77202c}
+.mob-svc{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:1px;background:#e6e8eb;border-radius:8px;overflow:hidden}
+.mob-svc li{background:#f6f7f8;padding:8px 12px;font-size:12.5px;font-weight:600}
+.ring{position:absolute;inset:0;border-radius:inherit;border:2px solid #17837f;animation:ring 2.4s ease-out infinite;pointer-events:none}
+@keyframes ring{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.12,1.5)}}
+.stamp{position:absolute;right:2%;top:6%;width:clamp(110px,26%,150px);animation:spin 26s linear infinite}
+.stamp text{font:600 10.5px var(--bf);letter-spacing:1.2px;fill:#fff}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* svg art */
+.scene{width:100%;height:auto;display:block;border-radius:14px}
+.shell{animation:row 16s ease-in-out infinite}
+@keyframes row{0%{transform:translateX(-120px)}100%{transform:translateX(640px)}}
+.oar{transform-box:fill-box;transform-origin:50% 0;animation:oar 1.1s ease-in-out infinite}
+@keyframes oar{50%{transform:rotate(28deg)}}
+.flow{stroke-dasharray:10 14;animation:flow 1.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-48}}
+.needle{transform-origin:330px 120px;animation:needle 4s ease-in-out infinite}
+@keyframes needle{50%{transform:rotate(38deg)}}
+.cap-card{position:absolute;left:0;bottom:-6px;background:#fff;color:#1c1f22;border-radius:10px;padding:12px 16px;box-shadow:0 16px 40px -16px rgba(0,0,0,.5);font-size:14px;max-width:80%}
+.cap-card b{display:block;font-family:var(--hf);font-size:17px}
+.cap-card a{color:#17837f;font-weight:700;text-decoration:none}
+
+/* dial */
+.dial{background:#fff;color:#1c1f22;border-radius:22px;padding:22px;box-shadow:0 30px 60px -24px rgba(0,0,0,.5);max-width:400px;margin:0 auto}
+.dial .seg{display:grid;grid-template-columns:1fr 1fr;background:#eef1f4;border-radius:10px;padding:4px;gap:4px}
+.dial .seg button{min-height:42px;border:0;border-radius:7px;background:transparent;font-weight:700;color:#41474d}
+.dial .seg button[aria-pressed=true]{background:var(--mode);color:#fff}
+.ring-wrap{position:relative;width:min(220px,70%);margin:18px auto 10px}
+.ring-wrap svg{width:100%;height:auto;display:block}
+.arc{transition:stroke-dashoffset .5s ease,stroke .3s ease}
+.temp{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.temp b{font-family:var(--hf);font-size:56px;line-height:1}
+.temp span{font-size:13px;color:#5a6168}
+.adj{display:flex;justify-content:center;gap:14px}
+.adj button{width:46px;height:46px;border-radius:50%;border:2px solid #d6dbe0;background:#fff;font-size:22px;line-height:1;color:#1c1f22}
+.dial ul{list-style:none;padding:0;margin:16px 0 12px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.dial li{background:#f4f6f8;border-radius:6px;padding:8px 10px;font-size:13.5px;font-weight:600}
+.dial a.go{display:flex;justify-content:center;align-items:center;min-height:46px;border-radius:8px;background:var(--mode);color:#fff;font-weight:700;text-decoration:none;transition:background .3s ease}
+body{--mode:#d23a2e}body[data-mode=cool]{--mode:#1f6fb2}
+
+/* calendar art */
+.big85{font-family:var(--hf);font-weight:700;font-size:clamp(120px,20vw,220px);line-height:.8;color:rgba(255,255,255,.16);position:absolute;right:-2%;top:-6%;pointer-events:none}
+.cal{position:relative;background:#fff;color:#1c1f22;border-radius:14px;padding:18px;box-shadow:0 30px 60px -24px rgba(0,0,0,.55);max-width:400px;margin:40px auto 0}
+.cal h4{font-size:18px}
+.cal .wk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:12px;text-align:center;font-size:12px;color:#5a6168}
+.cal .wk i{font-style:normal;padding:8px 0;border-radius:6px;background:#f3f4f6;font-weight:600;color:#1c1f22}
+.cal .wk i.sel{background:#77202c;color:#fff}
+.cal .slots{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.cal .slots span{border:1px solid #d6dbe0;border-radius:6px;padding:7px;font-size:13px;text-align:center}
+.cal .slots span.sel{border-color:#17837f;background:#17837f;color:#fff;font-weight:700}
+.cal .conf{margin-top:12px;padding:10px 12px;border-radius:8px;background:#f1f7f6;font-size:13.5px}
+.cal small{display:block;margin-top:8px;color:#6b7279;font-size:12px}
+
+/* compare */
+.cmpx{position:relative;display:grid;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 26px 50px -32px rgba(0,0,0,.4);user-select:none;--x:50%}
+.pane{grid-area:1/1;padding:clamp(18px,3vw,34px)}
+.old{background:#f1f1ee;color:#3b3b3b;font-family:Georgia,"Times New Roman",serif}
+.new{background:#f6ebec;color:#1c1f22;clip-path:inset(0 0 0 var(--x))}
+.old .bars{display:flex;gap:8px;margin-bottom:16px}.old .bars i{height:10px;width:60px;background:#cfcfca;border-radius:2px}
+.old .ttl{font-size:clamp(20px,2.6vw,28px);margin:0 0 14px;color:#555}
+.old ul,.new ul.fx{list-style:none;padding:0;margin:0;display:grid;gap:10px;max-width:560px}
+.old li{position:relative;padding:9px 12px 9px 34px;background:#fff;border:1px dashed #c9302c;border-radius:4px;font-size:15px}
+.old li::before{content:"";position:absolute;left:12px;top:14px;width:10px;height:10px;border-radius:50%;background:#c9302c;box-shadow:0 0 0 4px rgba(201,48,44,.18)}
+.new .nm{font-family:var(--hf);font-weight:700;color:#77202c;font-size:18px;margin-bottom:8px;text-align:right}
+.new h3{font-size:clamp(22px,2.8vw,32px);margin-bottom:14px;text-align:right;margin-left:auto;max-width:22ch}
+.new ul.fx{margin-left:auto}
+.new ul.fx li{position:relative;padding:9px 12px 9px 36px;background:#fff;border-radius:6px;font-size:15px;font-weight:600;box-shadow:0 4px 14px -10px rgba(0,0,0,.4)}
+.new ul.fx li::before{content:"";position:absolute;left:13px;top:13px;width:11px;height:6px;border-left:3px solid #17837f;border-bottom:3px solid #17837f;transform:rotate(-45deg)}
+.handle{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:#17837f;pointer-events:none}
+.handle::after{content:"\2039\00a0\203A";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:#17837f;color:#fff;font:700 20px/44px var(--bf);text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.cmpx input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.cmpx input:focus-visible+.handle::after{outline:3px solid #fff;outline-offset:2px}
+.lab{position:absolute;top:12px;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:20px;pointer-events:none}
+.lab.l{left:12px;background:#c9302c;color:#fff}.lab.r{right:12px;background:#77202c;color:#fff}
+
+/* browser + mock */
+.browser{border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 26px 50px -30px rgba(0,0,0,.4);background:#fff}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#eceef1;border-bottom:1px solid #dcdfe3;color:#5a6168;font-size:13px}
+.bar i{width:11px;height:11px;border-radius:50%;background:#d0d4d9;flex:none}
+.bar .url{flex:1;background:#fff;border-radius:6px;padding:5px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .pill{flex:none;background:#17837f;color:#fff;border-radius:20px;padding:2px 10px;font-weight:600;font-size:12px}
+.mock{background:#fff;color:#1c1f22;font-size:15px}
+.m-util{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:8px clamp(14px,3vw,32px);background:#16191c;color:#cfd3d7;font-size:13px}
+.m-util a{margin-left:auto;color:#fff;font-weight:600;text-decoration:none}
+.open{display:inline-flex;align-items:center;gap:7px;font-weight:600;color:#fff}
+.open::before{content:"";width:8px;height:8px;border-radius:50%;background:#9aa0a6}
+.open.on::before{background:#35c46b;box-shadow:0 0 0 0 rgba(53,196,107,.6);animation:blip 2s infinite}
+@keyframes blip{70%{box-shadow:0 0 0 7px rgba(53,196,107,0)}100%{box-shadow:0 0 0 0 rgba(53,196,107,0)}}
+.m-nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:16px clamp(14px,3vw,32px);border-bottom:1px solid #e6e8eb}
+.m-nav strong{font-family:var(--hf);font-size:21px;color:#77202c}
+.m-nav nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:#41474d}
+.m-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,4vw,44px);padding:clamp(22px,4vw,48px) clamp(14px,3vw,32px);background:#f6ebec}
+.m-hero h3{font-size:clamp(28px,3.6vw,44px);color:#14171a;max-width:18ch}
+.m-hero p{color:#41474d;margin:12px 0 20px;max-width:46ch}
+.m-cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.m-call,.m-req{position:relative;display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:6px;font-weight:600;text-decoration:none}
+.m-call{background:#17837f;color:#fff}
+.m-req{border:2px solid #77202c;color:#77202c;background:#fff}
+.m-alt{font-size:14px;color:#41474d}
+.m-trust{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:20px 0 0}
+.m-trust li{background:#fff;border:1px solid #dfe3e7;border-radius:4px;padding:5px 10px;font-size:13px;font-weight:600;color:#2d3237}
+/* request flow */
+.flow{background:#fff;border-radius:10px;padding:18px;box-shadow:0 14px 34px -18px rgba(0,0,0,.45);align-self:start;position:relative}
+.fl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.fl-head b{font-family:var(--hf);font-size:20px}
+.fl-head span{font-size:13px;color:#5a6168}
+.fl-bar{height:4px;background:#eceef1;border-radius:4px;margin:10px 0 14px;overflow:hidden}
+.fl-bar span{display:block;height:100%;width:33%;background:#77202c;transition:width .35s ease}
+.fl-step{display:none}.fl-step.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+.fl-step>p{margin:0 0 10px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:6px 12px;border:1px solid #cfd5da;border-radius:20px;background:#fff;color:#1c1f22;font-size:14px;transition:background .15s,border-color .15s}
+.chip:hover{border-color:#77202c}
+.chip[aria-pressed=true]{background:#77202c;border-color:#77202c;color:#fff}
+.fl-step label{display:block;font-size:13px;font-weight:600;color:#41474d;margin:8px 0 4px}
+.fl-step input[type=text],.fl-step input[type=tel]{width:100%;font:16px var(--bf);padding:10px 12px;border:1px solid #cdd2d7;border-radius:6px;background:#fff;color:#1c1f22;min-height:44px}
+.chk{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px}
+.chk label{display:flex;align-items:center;gap:6px;margin:0;font-weight:600}
+.chk input{width:18px;height:18px}
+.go{margin-top:12px;width:100%;min-height:46px;border:0;border-radius:6px;background:#77202c;color:#fff;font-weight:700;font-size:16px}
+.fl-sum{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+.fl-sum dt{color:#5a6168}.fl-sum dd{margin:0;font-weight:600}
+.fl-note{display:block;margin-top:10px;font-size:12.5px;color:#6b7279}
+.fl-nav{display:flex;justify-content:space-between;margin-top:10px}
+.fl-nav button{border:0;background:none;color:#77202c;font-weight:700;padding:6px 0;min-height:36px}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.days .chip{border-radius:8px;padding:6px 2px;font-size:13px;line-height:1.2}
+.m-svcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:1px;background:#e6e8eb;border-block:1px solid #e6e8eb}
+.svc{background:#fff;padding:18px clamp(14px,2vw,22px);display:flex;flex-direction:column;gap:4px;transition:background .2s ease}
+.svc svg{width:26px;height:26px;fill:none;stroke:#77202c;stroke-width:1.8;stroke-linecap:round;margin-bottom:4px;transition:transform .3s ease}
+.svc b{font-size:15px}.svc span{font-size:13px;color:#77202c;font-weight:600}
+.svc:hover{background:#f6ebec}.svc:hover svg{transform:rotate(-14deg)}
+.m-rev{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;padding:24px clamp(14px,3vw,32px) 6px}
+.m-rev figure{margin:0;padding:16px 18px;border:1px solid #e6e8eb;border-radius:8px}
+.m-rev .empty{border-style:dashed;color:#5a6168}
+.stars{color:#e8a317;letter-spacing:2px;font-size:15px}
+.m-rev blockquote{margin:6px 0 8px;font-size:16px}
+.m-rev figcaption{font-size:13px;font-weight:600;color:#5a6168}
+.m-revnote{margin:6px clamp(14px,3vw,32px) 0;font-size:13px;color:#6b7279}
+.town{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:14px 28px;padding:24px clamp(14px,3vw,32px);align-items:start}
+.town label{font-family:var(--hf);font-weight:700;font-size:22px;display:block;margin-bottom:8px}
+.town input{width:100%;font:16px var(--bf);padding:10px 12px;border:1px solid #cdd2d7;border-radius:6px;min-height:44px;color:#1c1f22;background:#fff}
+.town output{display:block;margin-top:8px;font-size:14px;font-weight:600;min-height:1.5em}
+.town output.yes{color:#18794e}.town output.no{color:#8a4b00}
+.tlist{display:flex;flex-wrap:wrap;gap:6px}
+.tlist span{padding:5px 11px;border-radius:20px;background:#f1f3f5;font-size:13px;color:#2d3237;transition:background .2s,color .2s}
+.tlist span.hit{background:#77202c;color:#fff}
+.m-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;padding:14px clamp(14px,3vw,32px);background:#16191c;color:#aab0b6;font-size:13px}
+.note{font-size:13px;color:var(--mute);margin:12px 0 0}
+
+/* signature sections */
+.sig{background:var(--band2)}
+.pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(18px,4vw,48px);align-items:start}
+.pick .chips .chip{font-size:15px;min-height:46px;padding:8px 16px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;animation:fade .35s ease}
+.pcard h3{font-size:26px;margin-bottom:10px}
+.pcard ul{margin:0 0 16px;padding-left:20px}
+.pcard li{margin:4px 0}
+.pcard .warn{padding:10px 12px;border-radius:8px;background:light-dark(#fff4e5,#3a2a12);margin:0 0 14px;font-weight:600}
+.disc{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.disc span{border:2px solid var(--acc);color:var(--ink);border-radius:6px;padding:6px 12px;font-weight:700;font-size:14px}
+.btn2{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:6px;background:var(--main);color:#fff;font-weight:700;text-decoration:none;border:0}
+.tl{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;position:relative}
+.tl article{scroll-snap-align:start;position:relative;padding-top:26px}
+.tl article::before{content:"";position:absolute;top:6px;left:0;right:-16px;border-top:2px dashed var(--line)}
+.tl article::after{content:"";position:absolute;top:0;left:0;width:14px;height:14px;border-radius:50%;background:var(--acc)}
+.tl article:last-child::before{display:none}
+.tl b{font-family:var(--hf);font-size:19px;display:block}
+.tl p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.tlnav{display:flex;gap:8px;margin-top:12px}
+.tlnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px}
+.hours{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:22px}
+.hours div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 6px;text-align:center;font-size:13px}
+.hours div b{display:block;font-family:var(--hf);font-size:16px}
+.hours div.today{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs button{min-height:46px;padding:0 18px;border-radius:24px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
+.tabs button[aria-selected=true]{background:var(--main);border-color:var(--main);color:#fff}
+.office{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;animation:fade .35s ease}
+.office h3{font-size:28px}.office p{margin:6px 0 0;color:var(--mute)}
+.pin{width:64px;height:64px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.split .col{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;transition:opacity .3s,transform .3s}
+.split .col.dim{opacity:.35;transform:scale(.98)}
+.split h3{font-size:24px;margin-bottom:10px}
+.split ul{margin:0;padding-left:20px}
+.fam{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.fam .ph{aspect-ratio:4/3;border:2px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:14px;text-align:center;padding:10px;background:repeating-linear-gradient(45deg,transparent 0 10px,light-dark(rgba(0,0,0,.025),rgba(255,255,255,.03)) 10px 20px)}
+.fam h3{font-size:20px;margin:12px 0 4px}.fam p{margin:0;color:var(--mute);font-size:15px}
+
+/* issues */
+.found{background:var(--bg)}
+.iss{padding:22px 0;border-top:1px solid var(--line)}
+.iss:last-child{border-bottom:1px solid var(--line)}
+.iss h3{font-size:clamp(20px,2.2vw,25px);margin-bottom:12px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 36px}
+.pair p{margin:6px 0 0}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:4px}
+.tag.now{background:var(--card);color:var(--mute);border:1px solid var(--line)}
+.tag.fix{background:#17837f;color:#fff}
+/* next */
+.next{background:var(--hero);color:#fff}
+.next h2{font-size:clamp(28px,3.6vw,42px);max-width:22ch}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:26px 0 30px}
+.step{border-top:3px solid rgba(255,255,255,.35);padding-top:12px}
+.step:first-child{border-color:#fff}
+.step b{display:block;font-family:var(--hf);font-size:19px;margin-bottom:4px}
+.step p{margin:0;opacity:.88}
+.mail{font-size:14px;opacity:.85;margin-top:12px}
+footer{padding:22px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+footer p{max-width:900px;margin:0 auto}
+
+@supports (animation-timeline: view()){
+  .rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+  @keyframes rv{from{opacity:.25;transform:translateY(34px)}to{opacity:1;transform:none}}
+}
+@media(max-width:860px){.hero .wrap,.m-hero,.pick,.town{grid-template-columns:minmax(0,1fr)}.art{max-width:420px}}
+@media(max-width:640px){.pair,.steps,.split{grid-template-columns:minmax(0,1fr)}.m-nav nav{display:none}.hours{grid-template-columns:repeat(4,minmax(0,1fr))}.office{grid-template-columns:minmax(0,1fr)}.pin{display:none}.new h3,.new .nm{text-align:left;margin-left:0}.new ul.fx{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><b>Shubham Kumar Chandrabansi</b><span>Website proposal for A.F. Cost &amp; Sons</span><nav><a href="#compare">Compare</a><a href="#sample">Sample site</a><a href="#found">What I noticed</a></nav></header>
+
+<section class="band hero">
+  <div class="wrap">
+    <div>
+      <div class="meta"><span>Prepared for A.F. Cost &amp; Sons</span><span>costplumbinghvac.com reviewed December 23, 2026</span></div>
+      <h1>A new website for A.F. Cost &amp; Sons, with a schedule page that takes bookings</h1>
+      <p class="lead">I went through costplumbinghvac.com on December 23. Below is a sample of how the site could look and work, built from your own details: 85 years in the area, both shops, your licenses and your customers&#x27; own words.</p>
+      <div class="btns"><a class="btn solid" href="#compare">Compare old and new</a><a class="btn" href="#sample">Try the sample site</a></div>
+      <div class="facts"><div><b>85+</b><span>years</span></div><div><b>2</b><span>shops</span></div><div><b>28</b><span>neighborhoods served</span></div></div>
+    </div>
+    <div class="art"><div class="big85" aria-hidden="true">85</div>
+<div class="cal"><h4>Schedule an appointment</h4>
+<div class="wk"><i>Mon</i><i class=sel>Tue</i><i>Wed</i><i>Thu</i><i>Fri</i></div>
+<div class="slots"><span>9&ndash;11 AM</span><span class="sel">11 AM&ndash;1 PM</span><span>1&ndash;3 PM</span><span>3&ndash;5 PM</span></div>
+<div class="conf"><b>Boiler noise</b> &middot; Edgewood &middot; Tuesday, 11 AM&ndash;1 PM<br>Request sent to A.F. Cost &amp; Sons. They call to confirm.</div>
+<small>Example booking on the new schedule page</small></div></div>
+  </div>
+</section>
+
+<section class="band" id="compare">
+  <div class="wrap rv">
+    <div class="sec-h"><h2>Drag the line to compare</h2><p>Left: what a visitor runs into on costplumbinghvac.com today. Right: the same spots in the new version.</p></div>
+    <div class="cmpx" id="cmp">
+      <div class="pane old"><div class="bars"><i></i><i></i><i></i><i></i></div><p class="ttl">A.F. Cost &amp; Sons</p><ul><li>“Start Now” reloads the same page</li><li>Email link goes to template.placeholder@gmail.com</li><li>“vans.jpg” and “home2.jpg” shown as text</li><li>“Our Staff” names no one</li></ul></div>
+      <div class="pane new"><div class="nm">A.F. Cost &amp; Sons</div><h3>Plumbing, heating &amp; air conditioning</h3><ul class="fx"><li>A real request form there: what&#x27;s wrong, the address, a phone number and a preferred day</li><li>Every email link checked, and the option of an address on your own domain</li><li>Your van and shop photos shown properly, with descriptions</li><li>A short family-and-team section, in your words</li></ul></div>
+      <input type="range" id="cmp-r" min="0" max="100" value="50" aria-label="Move to compare today's site with the new version">
+      <div class="handle"></div>
+      <span class="lab l">Today</span><span class="lab r">New version</span>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="sample" style="padding-top:0">
+  <div class="wrap rv">
+    <div class="sec-h"><h2>The sample site, working</h2><p>Real name, number, services and areas from costplumbinghvac.com. Click through the request form and type your town in the area checker.</p></div>
+    <div class="browser">
+      <div class="bar"><i></i><i></i><i></i><span class="url">costplumbinghvac.com</span><span class="pill">Sample</span></div>
+      <div class="mock"><div class="m-util"><span class="open">Checking hours</span><span>314 Lenox Ave, Pittsburgh · 739 5th Ave, E. McKeesport</span><a href="tel:+14122718169">412-271-8169</a></div>
+<div class="m-nav"><strong>A.F. Cost &amp; Sons</strong><nav><span>Home</span><span>Services</span><span>Schedule appointment</span><span>Service area</span></nav></div>
+<div class="m-hero"><div><h3>Plumbing, heating &amp; air conditioning</h3><p>Serving the Pittsburgh area for over 85 years. Family owned.</p>
+<div class="m-cta"><a class="m-call" href="tel:+14122718169"><span class="ring"></span>Call 412-271-8169</a><a class="m-req" href="#req-af-cost-and-sons">Request a visit</a></div>
+<ul class="m-trust"><li>Over 85 years</li><li>Family owned</li><li>PA Contractor 032270</li><li>Allegheny County HP 2025</li></ul></div><div class="flow" data-flow id="req-af-cost-and-sons">
+  <div class="fl-head"><b>Request a visit</b><span class="fl-count">Step <i>1</i> of 3</span></div>
+  <div class="fl-bar"><span></span></div>
+  <div class="fl-step on" data-s="1"><p>What's going on?</p><div class="chips" data-key="job"><button type="button" class="chip" aria-pressed="false" data-v="Plumbing repair">Plumbing repair</button><button type="button" class="chip" aria-pressed="false" data-v="Heating">Heating</button><button type="button" class="chip" aria-pressed="false" data-v="Air conditioning">Air conditioning</button><button type="button" class="chip" aria-pressed="false" data-v="Venting">Venting</button><button type="button" class="chip" aria-pressed="false" data-v="Emergency service">Emergency service</button><button type="button" class="chip" aria-pressed="false" data-v="House calls">House calls</button><button type="button" class="chip" aria-pressed="false" data-v="Something else">Something else</button></div></div>
+  <div class="fl-step" data-s="2"><p>Pick a weekday</p><div class="days" data-key="day"></div><p>Pick a two-hour window</p><div class="chips" data-key="slot"><button type="button" class="chip" aria-pressed="false" data-v="9–11 AM">9–11 AM</button><button type="button" class="chip" aria-pressed="false" data-v="11 AM–1 PM">11 AM–1 PM</button><button type="button" class="chip" aria-pressed="false" data-v="1–3 PM">1–3 PM</button><button type="button" class="chip" aria-pressed="false" data-v="3–5 PM">3–5 PM</button></div></div>
+  <form class="fl-step" data-s="3"><p>Where, and how to reach you</p>
+    <label for="ad-af-cost-and-sons">Street and town</label><input type="text" id="ad-af-cost-and-sons" data-in="addr" autocomplete="off">
+    <label for="ph-af-cost-and-sons">Phone</label><input type="tel" id="ph-af-cost-and-sons" data-in="phone" inputmode="tel" placeholder="(555) 555-0123" autocomplete="off">
+    <button class="go" type="submit">Send request</button></form>
+  <div class="fl-step" data-s="4"><p>Here's what A.F. Cost would receive:</p><dl class="fl-sum"></dl><small class="fl-note">Sample only. Nothing was sent.</small><div class="fl-nav"><span></span><button type="button" class="fl-reset">Start again</button></div></div>
+  <div class="fl-nav"><button type="button" class="fl-back" hidden>Back</button></div>
+</div></div>
+<div class="m-svcs"><div class="svc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 L10 14 M14 4 a6 6 0 1 0 6 6 l-4 0 0 -4 z" /></svg><b>Plumbing repair</b><span>Learn more</span></div><div class="svc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 L10 14 M14 4 a6 6 0 1 0 6 6 l-4 0 0 -4 z" /></svg><b>Heating</b><span>Learn more</span></div><div class="svc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 L10 14 M14 4 a6 6 0 1 0 6 6 l-4 0 0 -4 z" /></svg><b>Air conditioning</b><span>Learn more</span></div><div class="svc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 L10 14 M14 4 a6 6 0 1 0 6 6 l-4 0 0 -4 z" /></svg><b>Venting</b><span>Learn more</span></div><div class="svc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 L10 14 M14 4 a6 6 0 1 0 6 6 l-4 0 0 -4 z" /></svg><b>Emergency service</b><span>Learn more</span></div><div class="svc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 L10 14 M14 4 a6 6 0 1 0 6 6 l-4 0 0 -4 z" /></svg><b>House calls</b><span>Learn more</span></div></div>
+<div class="m-rev"><figure><div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>They&#x27;re up front with pricing, so the client is never surprised afterwards.</blockquote><figcaption>Dan Savage, property manager</figcaption></figure></div><p class="m-revnote">Real reviews from your current site.</p>
+<div class="town"><div><label for="tw-af-cost-and-sons">Do we come to you?</label><input id="tw-af-cost-and-sons" placeholder="Type your town" autocomplete="off"><output for="tw-af-cost-and-sons" aria-live="polite"></output></div><div class="tlist"><span>Wilkinsburg</span><span>Edgewood</span><span>Swissvale</span><span>Forest Hills</span><span>Squirrel Hill</span><span>Point Breeze</span><span>Shadyside</span><span>East Liberty</span><span>Monroeville</span><span>Turtle Creek</span><span>Wilmerding</span><span>Duquesne</span></div></div>
+<div class="m-foot"><span>&copy; 2026 A.F. Cost &amp; Sons</span><span>412-271-8169</span></div></div>
+    </div>
+    <p class="note">A sample to show the idea. Nothing on it sends anything.</p>
+  </div>
+</section>
+
+<section class="band sig"><div class="wrap rv"><div class="sec-h"><h2>A family business should look like one</h2><p>Your "Our Staff" section is empty today. On the new site it becomes the part people remember, with photos and words you choose.</p></div>
+<div class="fam"><div><div class="ph">Your family photo, at the shop or with the vans</div><h3>The Cost family</h3><p>Over 85 years serving Pittsburgh, in your own words.</p></div>
+<div><div class="ph">Lenox Avenue shop</div><h3>314 Lenox Ave, Pittsburgh</h3><p>Weekdays 9 to 5, 24-hour emergency service.</p></div>
+<div><div class="ph">East McKeesport shop</div><h3>739 5th Ave, E. McKeesport</h3><p>Same team, same number: 412-271-8169.</p></div></div></div></section>
+
+<section class="band found" id="found">
+  <div class="wrap">
+    <div class="sec-h"><h2>What I noticed on costplumbinghvac.com</h2><p>Checked on December 23, 2026. Each one is small, but each one can cost a call.</p></div>
+    <article class="iss"><h3>“Start Now” on your Schedule Appointment page goes nowhere</h3><div class="pair"><div><span class="tag now">On your site today</span><p>The page has no form, and its “Start Now” button links back to the same page.</p></div><div><span class="tag fix">In the new version</span><p>A real request form there: what&#x27;s wrong, the address, a phone number and a preferred day.</p></div></div></article><article class="iss"><h3>The email link on that page goes to a placeholder address</h3><div class="pair"><div><span class="tag now">On your site today</span><p>The page shows fra4co@aol.com, but the link behind it opens a message to template.placeholder@gmail.com. Anyone who clicks it is writing to someone else.</p></div><div><span class="tag fix">In the new version</span><p>Every email link checked, and the option of an address on your own domain.</p></div></div></article><article class="iss"><h3>File names show up as text on your home page</h3><div class="pair"><div><span class="tag now">On your site today</span><p>“vans.jpg”, “home2.jpg” and “background-red.png” appear where photos should be.</p></div><div><span class="tag fix">In the new version</span><p>Your van and shop photos shown properly, with descriptions.</p></div></div></article><article class="iss"><h3>“Our Staff” doesn&#x27;t name anyone</h3><div class="pair"><div><span class="tag now">On your site today</span><p>The section has a heading and one sentence, but no people. For a family business, that&#x27;s the part customers want.</p></div><div><span class="tag fix">In the new version</span><p>A short family-and-team section, in your words.</p></div></div></article>
+  </div>
+</section>
+
+<section class="band next">
+  <div class="wrap">
+    <h2>If you'd like this for A.F. Cost &amp; Sons</h2>
+    <div class="steps">
+      <div class="step"><b>You reply</b><p>A one-line reply to my email is enough.</p></div>
+      <div class="step"><b>I send the fix list</b><p>A short, free list of fixes for your current site, or I build the new one.</p></div>
+      <div class="step"><b>You check it first</b><p>Nothing changes on your site until you've seen it and said yes.</p></div>
+    </div>
+    <a class="btn solid" href="mailto:shubhamkumarchandrabansi@gmail.com?subject=Website%20sample%20for%20A.F.%20Cost%20%26%20Sons">Email Shubham</a>
+    <p class="mail">shubhamkumarchandrabansi@gmail.com</p>
+  </div>
+</section>
+
+<footer><p>A sample made by Shubham Kumar Chandrabansi for A.F. Cost &amp; Sons. It isn't the official A.F. Cost &amp; Sons website and isn't connected to the business. Business details are taken from costplumbinghvac.com as it looked on December 23, 2026.</p></footer>
+
+<script>
+{
+const CFG = {"tz": "America/New_York", "hours": {"1": [540, 1020], "2": [540, 1020], "3": [540, 1020], "4": [540, 1020], "5": [540, 1020]}, "tel": "+14122718169", "phone": "412-271-8169", "main": "#77202c"};
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* compare slider */
+const cmp = $('#cmp'), cr = $('#cmp-r');
+const setX = v => cmp.style.setProperty('--x', v + '%');
+cr.addEventListener('input', () => setX(cr.value));
+if (!still) {
+  let t0 = null;
+  const hint = t => { t0 ??= t; const p = Math.min((t - t0) / 1600, 1); const v = 50 + 30 * Math.sin(p * Math.PI * 2) * (1 - p); setX(v); cr.value = v; if (p < 1) requestAnimationFrame(hint); };
+  const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { requestAnimationFrame(hint); io.disconnect(); } }, {threshold: .5});
+  io.observe(cmp);
+}
+
+/* open now */
+const dayNames = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const fmt = m => { const h = Math.floor(m / 60), mm = m % 60, ap = h >= 12 ? 'PM' : 'AM', h12 = ((h + 11) % 12) + 1; return h12 + (mm ? ':' + String(mm).padStart(2, '0') : '') + ' ' + ap; };
+function nowAt(tz) {
+  const p = new Intl.DateTimeFormat('en-US', {timeZone: tz, weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23'}).formatToParts(new Date());
+  const g = k => p.find(x => x.type === k)?.value;
+  return {d: dayNames.indexOf(g('weekday')), m: (+g('hour')) * 60 + (+g('minute'))};
+}
+if (CFG.hours) {
+  const {d, m} = nowAt(CFG.tz), h = CFG.hours[d];
+  const isOpen = h && m >= h[0] && m < h[1];
+  let txt;
+  if (isOpen) txt = 'Open now, until ' + fmt(h[1]);
+  else { let k = 1; while (k < 8 && !CFG.hours[(d + k) % 7]) k++; const nd = (h && m < h[0]) ? d : (d + k) % 7; txt = 'Closed now, opens ' + (nd === d ? 'today' : dayNames[nd]) + ' ' + fmt(CFG.hours[nd][0]); }
+  $$('.open').forEach(o => { o.textContent = txt; o.classList.toggle('on', !!isOpen); });
+  $$('.hours div').forEach(x => x.classList.toggle('today', +x.dataset.d === d));
+}
+
+/* request flow */
+for (const f of $$('[data-flow]')) {
+  const steps = $$('.fl-step', f), bar = $('.fl-bar span', f), cnt = $('.fl-count i', f), back = $('.fl-back', f);
+  const pick = {};
+  let cur = 1;
+  const show = n => { cur = n; steps.forEach(s => s.classList.toggle('on', +s.dataset.s === n)); bar.style.width = Math.min(n, 3) / 3 * 100 + '%'; cnt.textContent = Math.min(n, 3); back.hidden = n === 1 || n === 4; };
+  f.addEventListener('click', e => {
+    const c = e.target.closest('.chip'); if (!c || !f.contains(c)) return;
+    const g = c.closest('[data-key]'), key = g.dataset.key;
+    $$('.chip', g).forEach(x => x.setAttribute('aria-pressed', x === c));
+    pick[key] = c.dataset.v;
+    const step = +c.closest('.fl-step').dataset.s;
+    const need = $$('[data-key]', c.closest('.fl-step')).map(x => x.dataset.key);
+    if (need.every(k => pick[k])) setTimeout(() => show(step + 1), 260);
+  });
+  back.addEventListener('click', () => show(Math.max(1, cur - 1)));
+  $('form', f).addEventListener('submit', e => {
+    e.preventDefault();
+    const rows = [['Job', pick.job], ['When', [pick.day, pick.slot].filter(Boolean).join(', ')], ['Where', $('[data-in=addr]', f).value || 'Not given'], ['Phone', $('[data-in=phone]', f).value || 'Not given']];
+    const dsc = $$('.chk input:checked', f).map(x => x.value); if (dsc.length) rows.push(['Discount', dsc.join(', ')]);
+    $('.fl-sum', f).innerHTML = rows.map(([a, b]) => '<dt>' + esc(a) + '</dt><dd>' + esc(b) + '</dd>').join('');
+    show(4);
+  });
+  $('.fl-reset', f).addEventListener('click', () => { $$('.chip', f).forEach(x => x.setAttribute('aria-pressed', 'false')); for (const k in pick) delete pick[k]; $('form', f).reset(); show(1); });
+  f.preset = v => { const c = $$('.chip', f).find(x => x.dataset.v === v); if (c) c.click(); };
+  /* weekday calendar */
+  const days = $('.days', f);
+  if (days) {
+    const out = []; const d0 = new Date();
+    for (let i = 1; out.length < 10 && i < 20; i++) { const d = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() + i); if (d.getDay() > 0 && d.getDay() < 6) out.push(d); }
+    days.innerHTML = out.map(d => { const v = d.toLocaleDateString('en-US', {weekday: 'short', month: 'short', day: 'numeric'}); return '<button type="button" class="chip" aria-pressed="false" data-v="' + esc(v) + '">' + esc(d.toLocaleDateString('en-US', {weekday: 'short'})) + '<br>' + d.getDate() + '</button>'; }).join('');
+  }
+}
+
+/* town checker */
+for (const w of $$('.town')) {
+  const inp = $('input', w), out = $('output', w), tags = $$('.tlist span', w);
+  inp.addEventListener('input', () => {
+    const q = inp.value.trim().toLowerCase();
+    tags.forEach(t => t.classList.toggle('hit', q.length > 1 && t.textContent.toLowerCase().includes(q)));
+    if (q.length < 2) { out.textContent = ''; out.className = ''; return; }
+    const hit = tags.find(t => t.textContent.toLowerCase().includes(q));
+    out.textContent = hit ? 'Yes, ' + hit.textContent + ' is on the list of areas served.' : 'Not on the listed areas. Call to ask, it may still be covered.';
+    out.className = hit ? 'yes' : 'no';
+  });
+}
+
+/* signature: problem picker */
+const pk = $('#pk');
+if (pk) {
+  const card = $('#pk-card');
+  const draw = i => { const s = CFG.picker[i]; card.innerHTML = '<h3>' + esc(s.name) + '</h3>' + (s.warn ? '<p class="warn">' + esc(s.warn) + '</p>' : '') + '<p>Good to have ready when you call or send a request:</p><ul>' + s.tips.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul><a class="btn2" href="#sample" data-v="' + esc(s.name) + '">Request this job</a>'; card.style.animation = 'none'; void card.offsetWidth; card.style.animation = ''; };
+  pk.addEventListener('click', e => { const c = e.target.closest('.chip'); if (!c) return; $$('.chip', pk).forEach(x => x.setAttribute('aria-pressed', x === c)); draw(+c.dataset.i); });
+  card.addEventListener('click', e => { const a = e.target.closest('[data-v]'); if (a) { const f = $('[data-flow]'); f && f.preset(a.dataset.v); } });
+  draw(0);
+}
+/* signature: timeline arrows */
+const tl = $('.tl');
+if (tl) $$('.tlnav button').forEach(b => b.addEventListener('click', () => tl.scrollBy({left: (+b.dataset.d) * tl.clientWidth * .8, behavior: still ? 'auto' : 'smooth'})));
+/* signature: offices */
+const tabs = $('.tabs[data-offices]');
+if (tabs) {
+  const box = $('#office');
+  const draw = i => { const [n, a] = CFG.offices[i]; box.innerHTML = '<div><h3>' + esc(n) + ' office</h3><p>' + esc(a) + '</p><p>One number for all three: <a href="tel:' + CFG.tel + '">' + esc(CFG.phone) + '</a></p></div><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z" fill="' + CFG.main + '"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg>'; box.style.animation = 'none'; void box.offsetWidth; box.style.animation = ''; };
+  tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('button', tabs).forEach(x => x.setAttribute('aria-selected', x === b)); draw(+b.dataset.i); });
+  draw(0);
+}
+/* signature: homes / businesses */
+const seg = $('#seg');
+if (seg) seg.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('button', seg).forEach(x => x.setAttribute('aria-pressed', x === b)); $$('.split .col').forEach(c => c.classList.toggle('dim', c.dataset.k !== b.dataset.k)); });
+/* hero: thermostat */
+const dial = $('#dial');
+if (dial) {
+  let mode = 'heat', t = 68;
+  const arc = $('.arc', dial), tb = $('.temp b', dial), list = $('ul', dial), go = $('a.go', dial), lbl = $('.temp span', dial);
+  const L = 2 * Math.PI * 80 * .75;
+  const draw = () => {
+    const p = (t - 50) / 40; arc.style.strokeDashoffset = L * (1 - p); arc.style.stroke = mode === 'heat' ? '#d23a2e' : '#1f6fb2';
+    tb.textContent = t + '\u00B0'; lbl.textContent = mode === 'heat' ? 'Heating to' : 'Cooling to';
+    list.innerHTML = CFG[mode].map(s => '<li>' + esc(s) + '</li>').join('');
+    go.textContent = mode === 'heat' ? 'Book a heating visit' : 'Book a cooling visit';
+    document.body.dataset.mode = mode;
+  };
+  $$('.seg button', dial).forEach(b => b.addEventListener('click', () => { mode = b.dataset.m; t = mode === 'heat' ? 68 : 72; $$('.seg button', dial).forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); }));
+  $$('.adj button', dial).forEach(b => b.addEventListener('click', () => { t = Math.max(50, Math.min(90, t + (+b.dataset.d))); draw(); }));
+  arc.style.strokeDasharray = L + ' 999';
+  draw();
+}
+}
+</script>
+</body>
+</html>
