@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bruzeau&#x27;s Air Conditioning &amp; Heating, Inc. | Metairie AC &amp; Heating Since 1957 (sample redesign)</title><meta name="claude:search" content="Sample redesign of the home page of Bruzeau&#x27;s Air Conditioning &amp; Heating, Inc., a local home service company. Visitors can request a visit in three steps, check whether their town is covered, read reviews and see services. A website mock-up and landing page sample."><meta name="robots" content="noindex, nofollow"><meta name="description" content="Sample redesign of the Bruzeau&#x27;s Air Conditioning &amp; Heating, Inc. home page by Shubham Kumar Chandrabansi. Not the official website.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;700&family=Inter:wght@400;600;700&display=swap">
+<style>:root{--p:#0f2a4a;--a:#c23a2a;--on-a:#ffffff;--hd:#eef1f6;--hd-ink:#0f2a4a;--tb:#102a4b;--tb-ink:#ffffff;--dk:#0b2038;--lt:#f3f6fa;--tint:#e4ebf3;--hf:"Lora",system-ui,sans-serif;--bf:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--hw:700;--ht:none;--hls:0;--r:10px;--hero-ov:rgba(11,32,56,.78)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:#fff;color:#1d2126;font:16.5px/1.6 var(--bf);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--hf);font-weight:var(--hw);line-height:1.08;margin:0;text-transform:var(--ht);letter-spacing:var(--hls)}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:max(4vw,18px)}
+.ic{width:24px;height:24px;flex:none}.ic.sm{width:16px;height:16px}
+.kicker{font:700 12.5px/1.2 var(--bf);letter-spacing:.14em;text-transform:uppercase;color:var(--p);margin:0 0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 22px;border-radius:var(--r);font-weight:700;text-decoration:none;border:2px solid transparent;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;position:relative;white-space:nowrap}
+.btn.acc{background:var(--a);color:var(--on-a)}
+.btn.acc:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px var(--a)}
+.btn.ghost{border-color:currentColor;color:#fff;background:rgba(255,255,255,.04)}
+.btn.ghost:hover{background:rgba(255,255,255,.14)}
+.btn.big{min-height:56px;padding:0 26px;font-size:17px}
+.btn .ic{width:20px;height:20px}
+.ring{position:absolute;inset:-2px;border-radius:inherit;border:2px solid var(--a);animation:ring 2.6s ease-out infinite;pointer-events:none}
+@keyframes ring{0%{opacity:.85;transform:scale(1)}100%{opacity:0;transform:scale(1.08,1.45)}}
+
+/* ribbon + header */
+.ribbon{background:#16181b;color:#c9ced3;font-size:clamp(11px,2.8vw,12.5px);text-align:center;padding:6px 14px;line-height:1.35}
+.site{position:sticky;top:0;z-index:40}
+.tbar{background:var(--tb);color:var(--tb-ink);font-size:13.5px;transition:margin .25s ease}
+.tbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;min-height:38px}
+.tbar a{text-decoration:none}
+.tbar .tb-ph{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-weight:700}
+.tbar .tb-ph .ic{width:16px;height:16px}
+.open{display:inline-flex;align-items:center;gap:7px;font-weight:600}
+.open::before{content:"";width:8px;height:8px;border-radius:50%;background:#9aa1a8;box-shadow:0 0 0 3px rgba(154,161,168,.25)}
+.open.on::before{background:#2fbf71;box-shadow:0 0 0 3px rgba(47,191,113,.28);animation:blink 2s ease-in-out infinite}
+@keyframes blink{50%{box-shadow:0 0 0 6px rgba(47,191,113,0)}}
+.hbar{background:var(--hd);color:var(--hd-ink);border-bottom:1px solid rgba(0,0,0,.08);transition:box-shadow .25s ease}
+.site.stuck .hbar{box-shadow:0 8px 30px -14px rgba(0,0,0,.35)}
+.site.stuck .tbar{margin-top:-38px}
+.hbar .wrap{display:flex;align-items:center;gap:26px;min-height:84px;transition:min-height .25s ease}
+.site.stuck .hbar .wrap{min-height:68px}
+.logo{display:inline-flex;align-items:center;flex:none}
+.logo img{width:auto;max-width:260px;object-fit:contain;transition:height .25s ease}
+.site.stuck .logo img{height:calc(var(--lgh, 54px) * .82)}
+.plate-light{background:#fff;padding:6px 10px;border-radius:8px}
+.plate-dark{background:#111;padding:6px 10px;border-radius:8px}
+.mainnav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.mainnav a{font-weight:600;font-size:15px;text-decoration:none;padding:8px 11px;border-radius:6px;position:relative}
+.mainnav a::after{content:"";position:absolute;left:11px;right:11px;bottom:3px;height:2px;background:var(--a);transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
+.mainnav a:hover::after,.mainnav a.cur::after{transform:scaleX(1)}
+.hcta{display:flex;align-items:center;gap:16px}
+.hphone{display:flex;flex-direction:column;text-decoration:none;line-height:1.15}
+.hphone small{font-size:12px;opacity:.75}
+.hphone b{font-size:17px;font-family:var(--hf)}
+.burger{display:none;margin-left:auto;background:none;border:0;padding:8px;color:inherit}
+.burger i{display:block;width:24px;height:2px;background:currentColor;margin:5px 0;transition:transform .2s ease,opacity .2s ease}
+@media (max-width:1080px){.hphone{display:none}}
+@media (max-width:900px){.mainnav,.hcta{display:none}.burger{display:block}
+ .site.menu .mainnav{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--hd);padding:10px 18px 18px;box-shadow:0 20px 30px -20px rgba(0,0,0,.4)}
+ .site.menu .burger i:nth-child(1){transform:translateY(7px) rotate(45deg)}.site.menu .burger i:nth-child(2){opacity:0}.site.menu .burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+ .tbar span:not(.open){display:none}}
+
+/* hero */
+.hero{position:relative;color:#fff;background:var(--dk);overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:-2;background:var(--bgimg,none) var(--bgpos,center)/cover no-repeat;transform:scale(1.06);animation:kb 24s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.0) translate3d(0,-1.5%,0)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--hero-ov) 0%,var(--hero-ov) 38%,rgba(0,0,0,.25) 100%)}
+.hero:not(.has-bg)::before{background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 22px)}
+.hero-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,70px);align-items:center;padding-block:clamp(48px,8vw,104px)}
+.hero .kicker{color:var(--a)}
+.hero h1{font-size:clamp(36px,5.2vw,62px);max-width:16ch;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.hero .lead{font-size:clamp(17px,1.6vw,19.5px);max-width:52ch;opacity:.93;margin:20px 0 30px}
+.hero .btns{display:flex;flex-wrap:wrap;gap:14px}
+.hero-logo{height:auto;width:min(180px,40%);margin-bottom:18px}
+.rot{display:inline-grid;vertical-align:bottom;color:var(--a)}
+.rot span{grid-area:1/1;opacity:0;transform:translateY(.4em);transition:opacity .45s ease,transform .45s ease}
+.rot span.on{opacity:1;transform:none}
+.rating{display:flex;align-items:center;gap:10px;margin-top:26px;font-size:15px}
+.rating b{font-size:20px;font-family:var(--hf)}
+.rating span{opacity:.85}
+.stars{display:inline-flex;gap:2px;color:#f5b301}
+.stars svg{width:18px;height:18px;fill:currentColor}
+.hpts{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-wrap:wrap;gap:10px 22px}
+.hpts li{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
+.hpts .ic{color:var(--a);width:20px;height:20px}
+.hero-card{justify-self:end;width:100%;max-width:460px}
+@media (max-width:960px){.hero-in{grid-template-columns:1fr}.hero-card{justify-self:stretch;max-width:none}.hero::before{background:var(--hero-ov)}}
+
+/* request flow */
+.flow{background:#fff;color:#1d2126;border-radius:calc(var(--r) + 6px);padding:22px 22px 18px;box-shadow:0 30px 70px -28px rgba(0,0,0,.6);position:relative}
+.fl-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.fl-head b{font-family:var(--hf);font-size:21px;text-transform:var(--ht)}
+.fl-count{font-size:13px;color:#69717a}
+.fl-count i{font-style:normal}
+.fl-bar{height:5px;background:#eceef1;border-radius:9px;margin:12px 0 16px;overflow:hidden}
+.fl-bar span{display:block;height:100%;width:33.3%;background:var(--a);border-radius:9px;transition:width .35s ease}
+.fl-step{display:none}
+.fl-step.on{display:block;animation:fin .35s ease}
+@keyframes fin{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.q{font-weight:700;margin:2px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{border:1.5px solid #d5d9de;background:#fff;color:#1d2126;border-radius:999px;padding:8px 14px;font-size:14.5px;font-weight:600;line-height:1.2;transition:border-color .15s ease,background .15s ease,color .15s ease,transform .15s ease}
+.chip:hover{border-color:var(--p);transform:translateY(-1px)}
+.chip[aria-pressed=true]{background:var(--p);border-color:var(--p);color:#fff}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:14px}
+.days .chip{border-radius:10px;padding:8px 4px;text-align:center;font-size:13px}
+.flow label{display:block;font-size:13.5px;font-weight:600;margin:10px 0 4px}
+.flow label small{font-weight:400;color:#69717a}
+.flow input,.flow textarea{width:100%;border:1.5px solid #d5d9de;border-radius:8px;padding:11px 12px;background:#fff;color:#1d2126}
+.flow input:focus,.flow textarea:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 3px color-mix(in srgb,var(--p) 18%,transparent)}
+.flow .go{width:100%;margin-top:14px}
+.fl-em{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:#4d545b;background:#f5f6f8;border-radius:8px;padding:9px 11px;margin:0}
+.fl-em .ic{width:18px;height:18px;color:var(--p);margin-top:1px}
+.fl-em a{font-weight:700;color:var(--p)}
+.fl-ok{display:flex;gap:12px;align-items:center}
+.fl-ok .ic{width:38px;height:38px;color:#2fa866}
+.fl-ok b{font-family:var(--hf);font-size:19px}.fl-ok p{margin:2px 0 0;font-size:14px;color:#4d545b}
+.fl-sum{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;background:#f6f7f9;border-radius:10px;padding:14px;margin:14px 0 8px;font-size:14.5px}
+.fl-sum dt{color:#69717a}.fl-sum dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.fl-note{font-size:12.5px;color:#69717a;margin:0 0 6px}
+.fl-nav{display:flex;justify-content:space-between}
+.fl-back,.fl-reset{background:none;border:0;color:var(--p);font-weight:700;padding:6px 0}
+
+/* trust strip */
+.trust{background:#fff;border-bottom:1px solid #eceef1}
+.trust .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px 40px;padding-block:22px}
+.facts{display:flex;flex-wrap:wrap;gap:16px 34px}
+.fact{display:flex;flex-direction:column;line-height:1.2}
+.fact b{font-family:var(--hf);font-size:22px;color:var(--p)}
+.fact span{font-size:13px;color:#5d646b}
+.badges{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 30px}
+.badges img{height:52px;width:auto;max-width:170px;object-fit:contain;filter:grayscale(.15);transition:transform .2s ease,filter .2s ease}
+.badges img:hover{transform:translateY(-3px) scale(1.04);filter:none}
+
+/* bands */
+.band{padding-block:clamp(56px,8vw,104px)}
+.bg-light{background:#fff}
+.bg-tint{background:var(--tint)}
+.bg-dark{background:var(--dk);color:#fff}
+.bg-brand{background:var(--p);color:#fff}
+.bg-dark .kicker,.bg-brand .kicker{color:var(--a)}
+.bg-brand .kicker{color:#fff;opacity:.85}
+.sh{max-width:760px;margin-bottom:38px}
+.sh.c{margin-inline:auto;text-align:center}
+.sh h2{font-size:clamp(30px,3.8vw,46px)}
+.sh p{color:inherit;opacity:.82;margin:16px 0 0;font-size:17px}
+.note{font-size:14px;opacity:.75;margin-top:16px}.note.c{text-align:center}
+
+/* features */
+.feats{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.feat{background:#fff;color:#1d2126;border:1px solid #e3e6ea;border-radius:var(--r);padding:26px 20px;text-align:center;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.feat .ic{width:58px;height:58px;padding:14px;border-radius:50%;background:var(--p);color:#fff;margin:0 auto 14px;box-sizing:border-box}
+.feat h3{font-size:19px}
+.feat p{font-size:14.5px;color:#5d646b;margin:8px 0 0}
+.feat:hover{transform:translateY(-4px);box-shadow:0 18px 36px -22px rgba(0,0,0,.35);border-color:var(--a)}
+
+/* services */
+.svcs{display:grid;gap:20px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.svcs.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.svcs.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:980px){.svcs,.svcs.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.svcs,.svcs.c2,.svcs.c4{grid-template-columns:1fr}}
+.svc{background:#fff;color:#1d2126;border-radius:var(--r);border:1px solid #e3e6ea;overflow:hidden;display:flex;flex-direction:column;transition:transform .22s ease,box-shadow .22s ease}
+.svc:hover{transform:translateY(-5px);box-shadow:0 24px 44px -26px rgba(0,0,0,.45)}
+.svc-img{aspect-ratio:16/10;overflow:hidden;background:#eef0f2}
+.svc-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.svc:hover .svc-img img{transform:scale(1.05)}
+.svc-ic{padding:24px 24px 0}
+.svc-ic .ic{width:52px;height:52px;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--p) 11%,#fff);color:var(--p);box-sizing:border-box}
+.svc-b{padding:18px 24px 22px;display:flex;flex-direction:column;flex:1}
+.svc h3{font-size:21px}
+.svc p{font-size:15px;color:#535a61;margin:10px 0 0}
+.svc ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
+.svc li{font-size:15px;padding-left:16px;position:relative}
+.svc li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:2px;background:var(--a)}
+.svc-go{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:var(--p);font-weight:700;padding:16px 0 0;font-size:15px}
+.svc-go:hover{text-decoration:underline}
+.bg-dark .svc-go,.bg-brand .svc-go{color:var(--p)}
+
+/* split */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
+.split.flip .split-i{order:2}
+.split.solo{grid-template-columns:1fr;max-width:860px;margin:0 auto}
+.split .sh{margin-bottom:22px}
+.split-i{margin:0;position:relative}
+.split-i img{width:100%;border-radius:var(--r);aspect-ratio:4/3;object-fit:cover;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.split-i::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:3px solid var(--a);border-radius:var(--r);z-index:-1}
+.split.flip .split-i::before{inset:18px 18px -18px -18px}
+.split-i figcaption{font-size:13px;opacity:.7;margin-top:12px}
+@media (max-width:860px){.split{grid-template-columns:1fr}.split.flip .split-i{order:0}}
+.ticks{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:14px}
+.ticks li{display:flex;gap:12px}
+.ticks .ic{color:var(--a);margin-top:2px}
+.ticks b{font-size:17px}
+.ticks p{margin:4px 0 0;opacity:.8;font-size:15px}
+.stats{display:flex;flex-wrap:wrap;gap:18px 40px;margin:8px 0 26px}
+.stats div{display:flex;flex-direction:column}
+.stats b{font-family:var(--hf);font-size:40px;line-height:1;color:var(--p)}
+.bg-dark .stats b,.bg-brand .stats b{color:var(--a)}
+.stats span{font-size:14px;opacity:.78;margin-top:6px}
+.stats.big{justify-content:center;gap:24px 70px}
+.stats.big div{align-items:center;text-align:center}
+.stats.big b{font-size:clamp(44px,6vw,64px)}
+
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:start}
+@media (max-width:860px){.faq{grid-template-columns:1fr}}
+.faq-l{display:grid;gap:10px}
+.faq details{background:#fff;color:#1d2126;border-radius:var(--r);border:1px solid #e3e6ea;overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:17px 52px 17px 20px;font-weight:700;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{position:absolute;right:20px;top:50%;width:14px;height:14px;margin-top:-7px}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:var(--p);transition:transform .25s ease}
+.faq summary i::after{transform:rotate(90deg)}
+.faq details[open] summary i::after{transform:rotate(0)}
+.faq details>div{padding:0 20px 18px;color:#4d545b;font-size:15.5px}
+.faq details>div p{margin:0}
+.faq details a{color:var(--p);font-weight:700}
+
+/* coupons */
+.coupons{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.coupon{background:#fff;color:#1d2126;border-radius:var(--r);padding:8px;border:2px dashed color-mix(in srgb,var(--p) 55%,#fff);position:relative}
+.cp-in{background:color-mix(in srgb,var(--a) 12%,#fff);border-radius:calc(var(--r) - 4px);padding:24px 22px;text-align:center;height:100%;display:flex;flex-direction:column;align-items:center}
+.cp-in b{font-family:var(--hf);font-size:24px;line-height:1.15;color:var(--p);text-transform:var(--ht)}
+.cp-in p{font-size:14px;color:#535a61;margin:10px 0 0}
+.cp-in .svc-go{align-self:center}
+
+/* reviews */
+.rv-sum{display:flex;align-items:center;justify-content:center;gap:12px;margin:-14px 0 30px;font-size:15px}
+.rv-sum b{font-family:var(--hf);font-size:30px}
+.rv-wrap{position:relative}
+.rv-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(290px,calc((100% - 40px)/3));gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:thin}
+.rv-row.static{grid-auto-flow:row;grid-auto-columns:auto;max-width:560px;margin:0 auto}
+.rv{scroll-snap-align:start;margin:0;background:#fff;color:#1d2126;border:1px solid #e3e6ea;border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:12px}
+.rv blockquote{margin:0;font-size:15.5px;line-height:1.6;flex:1}
+.rv blockquote::before{content:"\201C";display:block;font:700 54px/0.6 Georgia,serif;color:var(--a);margin:12px 0 4px}
+.rv figcaption{font-size:14px;color:#5d646b}
+.rv figcaption b{color:#1d2126}
+.rv.empty{border-style:dashed;text-align:center;align-items:center}
+.rv-nav{display:flex;gap:10px;justify-content:center;margin-top:8px}
+.rv-nav button{width:44px;height:44px;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit;font-size:18px;opacity:.75}
+.rv-nav button:hover{opacity:1}
+
+/* badges grid */
+.badgegrid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+.badgegrid li{background:#fff;border:1px solid #e3e6ea;border-radius:var(--r);padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:120px;transition:transform .2s ease,box-shadow .2s ease}
+.badgegrid li:hover{transform:translateY(-3px);box-shadow:0 14px 30px -20px rgba(0,0,0,.35)}
+.badgegrid img{max-height:84px;width:auto;object-fit:contain}
+.badgegrid span{font-size:12.5px;color:#5d646b;text-align:center}
+
+/* areas */
+.areas{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:start}
+@media (max-width:860px){.areas{grid-template-columns:1fr}}
+.town{background:#fff;color:#1d2126;border-radius:calc(var(--r) + 4px);padding:24px;border:1px solid #e3e6ea;box-shadow:0 20px 50px -34px rgba(0,0,0,.4)}
+.town label{font-family:var(--hf);font-size:20px;font-weight:var(--hw);display:block;margin-bottom:10px;text-transform:var(--ht)}
+.tw-in{display:flex;align-items:center;gap:8px;border:1.5px solid #d5d9de;border-radius:10px;padding:0 12px}
+.tw-in .ic{color:var(--p)}
+.tw-in input{border:0;outline:0;padding:13px 0;flex:1;background:transparent;color:inherit}
+.town output{display:block;min-height:24px;margin:10px 0 6px;font-weight:600;font-size:15px}
+.town output.yes{color:#1f8a52}.town output.no{color:#9a5b00}
+.tlist{display:flex;flex-wrap:wrap;gap:7px}
+.tlist span{font-size:14px;padding:6px 11px;border-radius:999px;background:#f2f3f5;transition:background .2s ease,color .2s ease}
+.tlist span.hit{background:var(--p);color:#fff}
+
+/* gallery */
+.gal{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.gal.n3,.gal.n5,.gal.n6{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gal.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:760px){.gal,.gal.n3,.gal.n5,.gal.n6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gi{padding:0;border:0;border-radius:var(--r);overflow:hidden;aspect-ratio:1;background:#e9ebee}
+.gi img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.gi:hover img{transform:scale(1.06)}
+.lb{border:0;padding:0;background:transparent;max-width:min(1100px,94vw)}
+.lb::backdrop{background:rgba(10,12,15,.86)}
+.lb img{max-height:82vh;width:auto;margin:0 auto;border-radius:8px}
+.lb p{color:#fff;text-align:center;margin:10px 0 0}
+.lb button{position:fixed;top:16px;right:20px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;font-size:26px;line-height:1}
+
+/* cta band */
+.t-cta .wrap,.t-cta_band .wrap{max-width:1100px}
+.cta-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 40px}
+.cta-in>div{flex:1 1 460px}.cta-in .btns{flex:none}
+.cta-in h2{font-size:clamp(28px,3.4vw,42px);max-width:22ch}
+.cta-in p{opacity:.85;margin:12px 0 0;max-width:60ch}
+.cta-in .btns{display:flex;flex-wrap:wrap;gap:14px}
+
+/* steps */
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));counter-reset:s}
+.steps li{position:relative;padding:24px;border-radius:var(--r);background:#fff;color:#1d2126;border:1px solid #e3e6ea}
+.steps li>span{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--a);color:var(--on-a);font:700 18px var(--hf);margin-bottom:12px}
+.steps h3{font-size:19px}.steps p{font-size:15px;color:#535a61;margin:8px 0 0}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:start}
+@media (max-width:860px){.contact{grid-template-columns:1fr}}
+.ct-list{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:16px}
+.ct-list li{display:flex;gap:14px;align-items:flex-start}
+.ct-list .ic{width:44px;height:44px;padding:11px;border-radius:50%;background:color-mix(in srgb,var(--p) 12%,#fff);color:var(--p);box-sizing:border-box}
+.ct-list small{display:block;font-size:12.5px;opacity:.7;text-transform:uppercase;letter-spacing:.08em}
+.ct-list a{font-weight:700;font-size:18px;text-decoration:none;overflow-wrap:anywhere}
+.hours{border:1px solid #e3e6ea;border-radius:var(--r);overflow:hidden;background:#fff;color:#1d2126;max-width:420px}
+.hours .hh{display:flex;justify-content:space-between;align-items:center;margin:0;padding:12px 16px;font-weight:700;background:#f6f7f9}
+.hours>div{display:flex;justify-content:space-between;padding:8px 16px;font-size:15px;border-top:1px solid #eef0f2}
+.hours>div.today{background:color-mix(in srgb,var(--a) 14%,#fff);font-weight:700}
+.hours-note{display:flex;align-items:center;gap:10px;font-weight:700}
+.bg-dark .ct-list .ic,.bg-brand .ct-list .ic{background:rgba(255,255,255,.12);color:#fff}
+
+/* text */
+.solo-t .sh{margin-bottom:0}
+
+/* footer */
+.foot{background:#121417;color:#c6cbd1;padding-top:60px;font-size:15px}
+.fgrid{display:grid;grid-template-columns:1.4fr .8fr 1fr;gap:36px}
+@media (max-width:760px){.fgrid{grid-template-columns:1fr}}
+.foot h4{color:#fff;font-size:15px;letter-spacing:.08em;text-transform:uppercase;font-family:var(--bf);margin-bottom:14px}
+.foot a{text-decoration:none}.foot a:hover{color:#fff}
+.foot .logo{margin-bottom:16px}
+.fnav{display:grid;gap:8px}
+.soc{display:flex;flex-wrap:wrap;gap:14px}
+.soc a{text-decoration:underline}
+.fbot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;border-top:1px solid #2a2e33;margin-top:44px;padding-block:20px 90px;font-size:13px;color:#8d949b}
+.fbot span:last-child{max-width:70ch}
+
+/* changes panel */
+.chg-btn{position:fixed;right:18px;bottom:18px;z-index:50;background:#16181b;color:#fff;border:0;border-radius:999px;padding:12px 18px 12px 40px;font-weight:600;font-size:14px;box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}
+.chg-btn::before{content:"";position:absolute;left:16px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--a);box-shadow:0 0 0 0 var(--a);animation:pl 2.4s ease-out infinite}
+@keyframes pl{70%{box-shadow:0 0 0 9px transparent}}
+.chg{position:fixed;right:18px;bottom:76px;z-index:51;width:min(400px,calc(100vw - 36px));max-height:70vh;overflow:auto;background:#fff;color:#1d2126;border-radius:14px;box-shadow:0 30px 70px -20px rgba(0,0,0,.5);padding:18px 20px;animation:up .3s ease}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.chg-h{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.chg-h b{font-size:16px}
+.chg-x{background:none;border:0;font-size:26px;line-height:1;color:#69717a}
+.chg ol{padding-left:20px;margin:12px 0;display:grid;gap:8px;font-size:14.5px}
+.chg p{font-size:12.5px;color:#69717a;margin:0}
+.mbar{display:none}
+@media (max-width:760px){.mbar{display:grid;grid-template-columns:1fr 1.4fr;position:fixed;left:0;right:0;bottom:0;z-index:45;box-shadow:0 -8px 24px -12px rgba(0,0,0,.35)}
+ .mbar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;font-weight:700;text-decoration:none;background:#fff;color:var(--p)}
+ .mbar a.acc{background:var(--a);color:var(--on-a)}
+ .chg-btn{bottom:72px}.chg{bottom:128px}}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+.hero h1{font-weight:600;max-width:17ch}.trust .badges img{height:40px;max-width:330px}</style></head>
+<body>
+<div class="ribbon">Sample redesign of bruzeau.com for Bruzeau&#x27;s Air Conditioning &amp; Heating, Inc., made by Shubham Kumar Chandrabansi. Not the official site.</div>
+<header class="site"><div class="tbar"><div class="wrap"><span class="open" data-open>Checking hours…</span><span>Family-owned in Metairie · Licensed &amp; Insured</span><a href="mailto:karen@bruzeauac.com">karen@bruzeauac.com</a><a class="tb-ph" href="tel:+15048882653"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>504-888-COLD</a></div></div><div class="hbar"><div class="wrap">
+<a class="logo plate-none" href="#top"><img src="img/wordmark.svg" alt="Bruzeau&#x27;s Air Conditioning &amp; Heating, Inc. logo" decoding="async" style="height:52px"></a>
+<nav class="mainnav" aria-label="Main"><a href="#services">What we do</a><a href="#about">About</a><a href="#reviews">Reviews</a><a href="#pay">Pay my bill</a><a href="#contact">Contact</a></nav>
+<div class="hcta"><a class="hphone" href="tel:+15048882653"><small>Call 504-888-2653</small><b>504-888-COLD</b></a><a class="btn acc" href="#request">Schedule service</a></div>
+<button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+</div></div></header>
+<main><section class="hero has-bg side-left" id="top" style="--bgimg:url('img/hero-clean.jpg');--bgpos:center 40%">
+<div class="hero-bg" aria-hidden="true"></div>
+<div class="wrap hero-in">
+ <div class="hero-copy reveal"><p class="kicker">Trusted since 1957 · Licensed &amp; insured</p><h1>Comfort you can count on, for over 65 years.</h1><p class="lead">Three generations of honest, dependable air conditioning and heating service for homes and businesses across Greater New Orleans. No pressure, no gimmicks, just work done right.</p>
+  <div class="btns"><a class="btn acc big" href="#request">Schedule service</a><a class="btn ghost big call" href="tel:+15048882653"><span class="ring"></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>504-888-COLD</a></div>
+  <div class="rating"><span class="stars" aria-label="5 stars"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><b>5.0</b><span>on Google</span></div><ul class="hpts"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Family-owned since 1957</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Straightforward pricing</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Weekend emergency service</li></ul>
+ </div>
+ <div class="hero-card reveal" id="request"><div class="flow" data-flow id="req-hero">
+ <div class="fl-head"><b>Request a visit</b><span class="fl-count">Step <i>1</i> of 3</span></div>
+ <div class="fl-bar"><span></span></div>
+ <div class="fl-step on" data-s="1"><p class="q">What do you need help with?</p><div class="chips" data-key="job"><button type="button" class="chip" aria-pressed="false" data-v="AC repair">AC repair</button><button type="button" class="chip" aria-pressed="false" data-v="New system / replacement">New system / replacement</button><button type="button" class="chip" aria-pressed="false" data-v="Heating or furnace">Heating or furnace</button><button type="button" class="chip" aria-pressed="false" data-v="Tune-up">Tune-up</button><button type="button" class="chip" aria-pressed="false" data-v="Ductless mini-split">Ductless mini-split</button><button type="button" class="chip" aria-pressed="false" data-v="Indoor air quality">Indoor air quality</button><button type="button" class="chip" aria-pressed="false" data-v="Ductwork">Ductwork</button><button type="button" class="chip" aria-pressed="false" data-v="Something else">Something else</button></div><p class="fl-em"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>AC or heat out on a weekend? We offer emergency service, call <a href="tel:+15048882653">504-888-COLD</a></span></p></div>
+ <div class="fl-step" data-s="2"><p class="q">Pick a day</p><div class="days" data-key="day"></div><p class="q">And a time window</p><div class="chips" data-key="slot"><button type="button" class="chip" aria-pressed="false" data-v="8–10 AM">8–10 AM</button><button type="button" class="chip" aria-pressed="false" data-v="10 AM–12 PM">10 AM–12 PM</button><button type="button" class="chip" aria-pressed="false" data-v="12–2 PM">12–2 PM</button><button type="button" class="chip" aria-pressed="false" data-v="2–4 PM">2–4 PM</button></div></div>
+ <form class="fl-step" data-s="3"><p class="q">Where should we come, and how do we reach you?</p>
+  <label for="nm-hero">Name</label><input id="nm-hero" data-in="name" autocomplete="off">
+  <label for="ad-hero">Street address and town</label><input id="ad-hero" data-in="addr" autocomplete="off">
+  <label for="ph-hero">Mobile number</label><input id="ph-hero" type="tel" inputmode="tel" data-in="phone" placeholder="(555) 555-0123" autocomplete="off">
+  <label for="no-hero">Anything we should know? <small>(optional)</small></label><textarea id="no-hero" data-in="note" rows="2"></textarea>
+  <button class="btn acc go" type="submit">Send request</button></form>
+ <div class="fl-step" data-s="4"><div class="fl-ok"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><div><b>Request ready</b><p>This is what Bruzeau&#x27;s would receive:</p></div></div><dl class="fl-sum"></dl><p class="fl-note">Sample page: nothing was sent.</p><button type="button" class="fl-reset">Start over</button></div>
+ <div class="fl-nav"><button type="button" class="fl-back" hidden>&larr; Back</button></div>
+</div></div>
+</div></section><section class="trust"><div class="wrap"><div class="facts"><div class="fact"><b>Since 1957</b><span>Family-owned, 3 generations</span></div><div class="fact"><b>Licensed &amp; insured</b><span>Louisiana HVAC contractor</span></div><div class="fact"><b>Greater New Orleans</b><span>Homes and businesses</span></div></div><ul class="badges" aria-label="Awards, memberships and brands"><li><img src="img/badge-google-5.png" alt="Google 5.0 reviews" loading="lazy" decoding="async"></li></ul></div></section><section class="band bg-light t-services" id="services"><div class="wrap"><div class="sh c reveal"><p class="kicker">What we do</p><h2>Heating &amp; cooling, done the right way</h2><p>From an emergency repair to a full system replacement, every job is done by experienced technicians and stood behind by our name.</p></div><div class="svcs c4"><article class="svc reveal"><div class="svc-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2"/></svg></div><div class="svc-b"><h3>Air Conditioning Repair</h3><p>We diagnose quickly and fix it right, often the same day.</p><ul><li>Same-day &amp; emergency repair</li><li>Upfront pricing</li></ul>
+<button type="button" class="svc-go" data-job="AC repair">Request this <svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></button></div></article><article class="svc reveal"><div class="svc-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></div><div class="svc-b"><h3>Installation &amp; Replacement</h3><p>Right-sized systems installed cleanly, no shortcuts.</p><ul><li>Free in-home estimates</li><li>Central air &amp; heat pumps</li><li>Proper sizing</li></ul>
+<button type="button" class="svc-go" data-job="New system / replacement">Request this <svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></button></div></article><article class="svc reveal"><div class="svc-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 2 1.3 3 2.5 3 0-3-1-5 0-8z"/></svg></div><div class="svc-b"><h3>Heating &amp; Furnace</h3><p>Furnace and heat pump repair, tune-ups and installs.</p><ul><li>Furnace &amp; heat pump repair</li><li>Pre-season safety checks</li><li>Upgrades</li></ul>
+<button type="button" class="svc-go" data-job="Heating or furnace">Request this <svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></button></div></article><article class="svc reveal"><div class="svc-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></div><div class="svc-b"><h3>Maintenance &amp; Tune-Ups</h3><p>Catch small problems early and keep equipment efficient.</p><ul><li>Seasonal tune-ups</li><li>Filter checks &amp; cleaning</li><li>Longer equipment life</li></ul>
+<button type="button" class="svc-go" data-job="Tune-up">Request this <svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></button></div></article><article class="svc reveal"><div class="svc-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M12 10c0-4 1-7 4-7 2 0 2 3 0 5M14 12c4 0 7 1 7 4 0 2-3 2-5 0M12 14c0 4-1 7-4 7-2 0-2-3 0-5M10 12c-4 0-7-1-7-4 0-2 3-2 5 0"/></svg></div><div class="svc-b"><h3>Ductless Mini-Splits</h3><p>Room-by-room comfort for additions, garages and older homes.</p><ul><li>Install, repair &amp; maintenance</li><li>Where ducts aren&#x27;t practical</li></ul>
+<button type="button" class="svc-go" data-job="Ductless mini-split">Request this <svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></button></div></article><article class="svc reveal"><div class="svc-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h8"/></svg></div><div class="svc-b"><h3>Indoor Air Quality</h3><p>Cleaner, healthier air in our humid Gulf Coast climate.</p><ul><li>Purification &amp; filtration</li><li>Whole-home humidity control</li></ul>
+<button type="button" class="svc-go" data-job="Indoor air quality">Request this <svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></button></div></article><article class="svc reveal"><div class="svc-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h8a4 4 0 0 1 4 4v6M8 4v2M16 20h4M4 10H2"/></svg></div><div class="svc-b"><h3>Ductwork</h3><p>Repair, seal and replace ducts to restore airflow.</p><ul><li>Fix hot &amp; cold spots</li><li>Lower bills</li></ul>
+<button type="button" class="svc-go" data-job="Ductwork">Request this <svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></button></div></article><article class="svc reveal"><div class="svc-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></div><div class="svc-b"><h3>Commercial HVAC</h3><p>Storefronts, offices and small commercial spaces.</p><ul><li>Rooftop &amp; split systems</li><li>Minimal disruption</li></ul>
+<button type="button" class="svc-go" data-job="Commercial HVAC">Request this <svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></button></div></article></div></div></section><section class="band bg-tint t-steps" id="steps"><div class="wrap"><div class="sh c reveal"><p class="kicker">Simple &amp; straightforward</p><h2>How working with us works</h2></div><ol class="steps"><li class="reveal"><span>1</span><h3>Reach out</h3><p>Call or send a request. A real person gets back to you.</p></li><li class="reveal"><span>2</span><h3>We take a look</h3><p>We assess the issue and give you honest, upfront options.</p></li><li class="reveal"><span>3</span><h3>Fixed right</h3><p>Experienced techs do the job cleanly and correctly.</p></li><li class="reveal"><span>4</span><h3>Pay online</h3><p>Settle your invoice securely in a minute.</p></li></ol></div></section><section class="band bg-dark t-about" id="about"><div class="wrap"><div class="split solo"><div class="split-t"><div class="sh reveal"><p class="kicker">Our story</p><h2>A local name your family can trust</h2><p>Bruzeau&#x27;s Air Conditioning &amp; Heating opened its doors in 1957, and we&#x27;ve kept the same promise ever since: treat every customer like a neighbor and every job like it&#x27;s our own home.</p><p>We&#x27;re still a small, family-run shop. When you call, you talk to people who know your name. We&#x27;re fully licensed and insured, and three generations later, folks still trust us for our pricing and our work.</p></div><div class="stats"><div><b data-count="65+">65+</b><span>years in business</span></div><div><b data-count="3">3</b><span>generations</span></div><div><b data-count="100%">100%</b><span>local &amp; family-owned</span></div></div></div></div></div></section><section class="band bg-light t-reviews" id="reviews"><div class="wrap"><div class="sh c reveal"><p class="kicker">What our customers say</p><h2>Trusted by neighbors across Greater New Orleans</h2></div><div class="rv-sum reveal"><b>5.0</b><span class="stars" aria-label="5 stars"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><span>Google rating</span></div><div class="rv-wrap"><div class="rv-row" tabindex="0"><figure class="rv"><span class="stars" aria-label="5 stars"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><blockquote>The Bruzeau&#x27;s are wonderful people who run a professional, honest business. We won&#x27;t use any other AC company!</blockquote><figcaption><b>Kerry Kissel</b> · Google</figcaption></figure><figure class="rv"><span class="stars" aria-label="5 stars"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><blockquote>I have been dealing with Bruzeau&#x27;s for a few years now — they have always been polite, courteous, and come out at the drop of a hat, and their prices are unbeatable. If you need a good AC service, I wouldn&#x27;t hesitate to contact Bruzeau&#x27;s.</blockquote><figcaption><b>Will Schexnider</b> · Google</figcaption></figure><figure class="rv"><span class="stars" aria-label="5 stars"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><blockquote>My house was struck by lightning and it knocked out one of my A/C units. I called Bruzeau&#x27;s the next morning, spoke with Karen, and they were at my house by the afternoon. Justin diagnosed the damage and had it fixed within the hour — he even noticed and fixed a problem with my other unit. Both times I&#x27;ve used Bruzeau&#x27;s I received great, timely service. Thank you Bruzeau&#x27;s.</blockquote><figcaption><b>Stephen Guerra</b> · Google</figcaption></figure><figure class="rv"><span class="stars" aria-label="5 stars"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><blockquote>Very fair, and professional. Always on time when they say they are going to be.</blockquote><figcaption><b>James Fournier</b> · Google</figcaption></figure></div>
+<div class="rv-nav"><button type="button" data-d="-1" aria-label="Previous reviews">&larr;</button><button type="button" data-d="1" aria-label="Next reviews">&rarr;</button></div></div></div></section><section class="band bg-tint t-text" id="pay"><div class="wrap"><div class="solo-t"><div class="sh c reveal"><p class="kicker">Fast &amp; secure</p><h2>Pay your bill online</h2><p>Already had us out? Settle your invoice in under a minute, securely through Helcim, with no account needed. Card payments include a small processing fee; paying by bank transfer avoids it.</p></div></div></div></section><section class="band bg-light t-contact" id="contact"><div class="wrap"><div class="contact"><div class="ct-l reveal"><div class="sh reveal"><p class="kicker">Get in touch</p><h2>Send us a request</h2><p>Pick the job and a time window and we&#x27;ll get right back to you. For emergencies, please call.</p></div><ul class="ct-list"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><div><small>Call</small><a href="tel:+15048882653">504-888-COLD</a></div></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><div><small>Email</small><a href="mailto:karen@bruzeauac.com">karen@bruzeauac.com</a></div></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><div><small>Address</small><span>200-B Zinnia Ave, Metairie, LA 70001</span></div></li></ul><div class="hours"><p class="hh">Hours <span class="open" data-open></span></p><div data-d="1"><span>Mon</span><span>8 AM – 5 PM</span></div><div data-d="2"><span>Tue</span><span>8 AM – 5 PM</span></div><div data-d="3"><span>Wed</span><span>8 AM – 5 PM</span></div><div data-d="4"><span>Thu</span><span>8 AM – 5 PM</span></div><div data-d="5"><span>Fri</span><span>8 AM – 5 PM</span></div><div data-d="6"><span>Sat</span><span>Emergencies only</span></div><div data-d="0"><span>Sun</span><span>Emergencies only</span></div></div></div>
+<div class="ct-r reveal"><div class="flow" data-flow id="req-contact">
+ <div class="fl-head"><b>Request a visit</b><span class="fl-count">Step <i>1</i> of 3</span></div>
+ <div class="fl-bar"><span></span></div>
+ <div class="fl-step on" data-s="1"><p class="q">What do you need help with?</p><div class="chips" data-key="job"><button type="button" class="chip" aria-pressed="false" data-v="AC repair">AC repair</button><button type="button" class="chip" aria-pressed="false" data-v="New system / replacement">New system / replacement</button><button type="button" class="chip" aria-pressed="false" data-v="Heating or furnace">Heating or furnace</button><button type="button" class="chip" aria-pressed="false" data-v="Tune-up">Tune-up</button><button type="button" class="chip" aria-pressed="false" data-v="Ductless mini-split">Ductless mini-split</button><button type="button" class="chip" aria-pressed="false" data-v="Indoor air quality">Indoor air quality</button><button type="button" class="chip" aria-pressed="false" data-v="Ductwork">Ductwork</button><button type="button" class="chip" aria-pressed="false" data-v="Something else">Something else</button></div><p class="fl-em"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>AC or heat out on a weekend? We offer emergency service, call <a href="tel:+15048882653">504-888-COLD</a></span></p></div>
+ <div class="fl-step" data-s="2"><p class="q">Pick a day</p><div class="days" data-key="day"></div><p class="q">And a time window</p><div class="chips" data-key="slot"><button type="button" class="chip" aria-pressed="false" data-v="8–10 AM">8–10 AM</button><button type="button" class="chip" aria-pressed="false" data-v="10 AM–12 PM">10 AM–12 PM</button><button type="button" class="chip" aria-pressed="false" data-v="12–2 PM">12–2 PM</button><button type="button" class="chip" aria-pressed="false" data-v="2–4 PM">2–4 PM</button></div></div>
+ <form class="fl-step" data-s="3"><p class="q">Where should we come, and how do we reach you?</p>
+  <label for="nm-contact">Name</label><input id="nm-contact" data-in="name" autocomplete="off">
+  <label for="ad-contact">Street address and town</label><input id="ad-contact" data-in="addr" autocomplete="off">
+  <label for="ph-contact">Mobile number</label><input id="ph-contact" type="tel" inputmode="tel" data-in="phone" placeholder="(555) 555-0123" autocomplete="off">
+  <label for="no-contact">Anything we should know? <small>(optional)</small></label><textarea id="no-contact" data-in="note" rows="2"></textarea>
+  <button class="btn acc go" type="submit">Send request</button></form>
+ <div class="fl-step" data-s="4"><div class="fl-ok"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><div><b>Request ready</b><p>This is what Bruzeau&#x27;s would receive:</p></div></div><dl class="fl-sum"></dl><p class="fl-note">Sample page: nothing was sent.</p><button type="button" class="fl-reset">Start over</button></div>
+ <div class="fl-nav"><button type="button" class="fl-back" hidden>&larr; Back</button></div>
+</div></div></div></div></section></main>
+<footer class="foot"><div class="wrap fgrid">
+<div><a class="logo plate-none" href="#top"><img src="img/wordmark-light.svg" alt="Bruzeau&#x27;s Air Conditioning &amp; Heating, Inc. logo" loading="lazy" decoding="async" style="height:56px"></a><p>Trusted comfort in Metairie since 1957. Licensed &amp; insured, serving Greater New Orleans.</p><p>Licensed &amp; insured Louisiana HVAC contractor</p></div>
+<div><h4>Explore</h4><nav class="fnav"><a href="#services">What we do</a><a href="#about">About</a><a href="#reviews">Reviews</a><a href="#pay">Pay my bill</a><a href="#contact">Contact</a></nav></div>
+<div><h4>Contact</h4><p><a href="tel:+15048882653">504-888-COLD</a><br><a href="mailto:karen@bruzeauac.com">karen@bruzeauac.com</a><br>200-B Zinnia Ave, Metairie, LA 70001</p><p class="open" data-open></p></div>
+</div>
+<div class="wrap fbot"><span>&copy; 2026 Bruzeau&#x27;s Air Conditioning &amp; Heating, Inc.</span><span>Sample redesign by Shubham Kumar Chandrabansi. Not the official Bruzeau&#x27;s website. Logo, photos and badges are Bruzeau&#x27;s's own, taken from bruzeau.com. Forms on this page don't send anything.</span></div></footer>
+<button class="chg-btn" type="button" aria-expanded="false" aria-controls="chg">What's new in this version</button>
+<aside class="chg" id="chg" hidden><div class="chg-h"><b>What's new compared with bruzeau.com</b><button type="button" class="chg-x" aria-label="Close">&times;</button></div><ol><li>Your name shows in the header again. Today the logo image is broken and only its alt text appears.</li><li>The main button books a visit (job, day and time window, address) instead of &#x27;Pay My Bill&#x27;. Bill pay stays one click away in the menu.</li><li>Fixed the missing space in your story: &#x27;like it&#x27;s our own home.We&#x27;re still a small, family-run shop&#x27;.</li><li>An open-now sign that follows your hours: Mon–Fri 8–5, weekend emergency service.</li><li>Your 5.0 Google rating sits in the hero, next to the call button.</li><li>A sticky call bar on phones for 504-888-COLD.</li></ol><p>Sample by Shubham Kumar Chandrabansi.</p></aside>
+<div class="mbar"><a href="tel:+15048882653"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Call</a><a href="#request" class="acc">Schedule service</a></div>
+<dialog class="lb"><img alt=""><p></p><button type="button" aria-label="Close">&times;</button></dialog>
+<script>const CFG={"tz": "America/Chicago", "tel": "+15048882653", "phone": "504-888-COLD", "hours": [null, [480, 1020], [480, 1020], [480, 1020], [480, 1020], [480, 1020], null], "always": false};
+(() => {
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* sticky header */
+const site = $('.site');
+const onScroll = () => site.classList.toggle('stuck', scrollY > 60);
+addEventListener('scroll', onScroll, {passive: true}); onScroll();
+const lg = $('.site .logo img'); if (lg) site.style.setProperty('--lgh', lg.style.height || '54px');
+const burger = $('.burger');
+burger.addEventListener('click', () => { const o = site.classList.toggle('menu'); burger.setAttribute('aria-expanded', o); });
+$$('.mainnav a').forEach(a => a.addEventListener('click', () => { site.classList.remove('menu'); burger.setAttribute('aria-expanded', 'false'); }));
+
+/* reveal on scroll */
+if (!still && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12, rootMargin: '0px 0px -40px 0px'});
+  $$('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
+} else $$('.reveal').forEach(el => el.classList.add('in'));
+
+/* rotating hero word */
+const rot = $('.rot');
+if (rot) { const w = $$('span', rot); let i = 0; w[0].classList.add('on'); if (!still && w.length > 1) setInterval(() => { w[i].classList.remove('on'); i = (i + 1) % w.length; w[i].classList.add('on'); }, 2200); }
+
+/* open now */
+const D = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const fmt = m => { const h = Math.floor(m / 60) % 24, mm = m % 60; return ((h + 11) % 12 + 1) + (mm ? ':' + String(mm).padStart(2, '0') : '') + ' ' + (h >= 12 ? 'PM' : 'AM'); };
+function now(tz) {
+  const p = new Intl.DateTimeFormat('en-US', {timeZone: tz, weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23'}).formatToParts(new Date());
+  const g = k => p.find(x => x.type === k)?.value; return {d: D.indexOf(g('weekday')), m: (+g('hour') % 24) * 60 + (+g('minute'))};
+}
+const opens = $$('[data-open]');
+if (CFG.hours) {
+  const {d, m} = now(CFG.tz), H = CFG.hours, h = H[d];
+  const on = !!(h && m >= h[0] && m < h[1]);
+  let t;
+  if (on) t = h[1] >= 1440 ? 'Open now, 24 hours' : 'Open now until ' + fmt(h[1]);
+  else { let k = (h && m < h[0]) ? 0 : 1; while (k < 8 && !H[(d + k) % 7]) k++; const nd = (d + k) % 7; t = k < 8 ? 'Closed now, opens ' + (k === 0 ? 'today' : k === 1 ? 'tomorrow' : D[nd]) + ' ' + fmt(H[nd][0]) : 'Closed now'; }
+  opens.forEach(o => { o.textContent = t; o.classList.add('open'); o.classList.toggle('on', on); });
+  $$('.hours>div[data-d]').forEach(x => x.classList.toggle('today', +x.dataset.d === d));
+} else opens.forEach(o => o.remove());
+
+/* request flows */
+const flows = $$('[data-flow]');
+for (const f of flows) {
+  const steps = $$('.fl-step', f), bar = $('.fl-bar span', f), cnt = $('.fl-count i', f), back = $('.fl-back', f), pick = {};
+  let cur = 1;
+  const show = n => { cur = n; steps.forEach(s => s.classList.toggle('on', +s.dataset.s === n)); bar.style.width = Math.min(n, 3) / 3 * 100 + '%'; cnt.textContent = Math.min(n, 3); back.hidden = n === 1 || n === 4; };
+  f.addEventListener('click', e => {
+    const c = e.target.closest('.chip'); if (!c || !f.contains(c)) return;
+    const g = c.closest('[data-key]'), key = g.dataset.key;
+    $$('.chip', g).forEach(x => x.setAttribute('aria-pressed', x === c)); pick[key] = c.dataset.v;
+    const st = c.closest('.fl-step'), need = $$('[data-key]', st).map(x => x.dataset.key);
+    if (need.every(k => pick[k])) setTimeout(() => show(+st.dataset.s + 1), 240);
+  });
+  back.addEventListener('click', () => show(Math.max(1, cur - 1)));
+  $('form', f).addEventListener('submit', e => {
+    e.preventDefault();
+    const v = k => ($('[data-in=' + k + ']', f).value || '').trim();
+    const rows = [['Job', pick.job], ['When', [pick.day, pick.slot].filter(Boolean).join(', ')], ['Name', v('name') || 'Not given'], ['Address', v('addr') || 'Not given'], ['Mobile', v('phone') || 'Not given']];
+    if (v('note')) rows.push(['Note', v('note')]);
+    $('.fl-sum', f).innerHTML = rows.map(([a, b]) => '<dt>' + esc(a) + '</dt><dd>' + esc(b) + '</dd>').join('');
+    show(4);
+  });
+  $('.fl-reset', f).addEventListener('click', () => { $$('.chip', f).forEach(x => x.setAttribute('aria-pressed', 'false')); for (const k in pick) delete pick[k]; $('form', f).reset(); show(1); });
+  f.preset = v => { const c = $$('[data-key=job] .chip', f).find(x => x.dataset.v.toLowerCase() === String(v).toLowerCase()) || $$('[data-key=job] .chip', f).pop(); $$('[data-key=job] .chip', f).forEach(x => x.setAttribute('aria-pressed', x === c)); pick.job = c.dataset.v === 'Something else' ? v : c.dataset.v; show(2); };
+  const days = $('.days', f);
+  if (days) {
+    const out = [], d0 = new Date();
+    for (let i = 1; out.length < 10 && i < 20; i++) { const d = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() + i); if (d.getDay() > 0 && d.getDay() < 6) out.push(d); }
+    days.innerHTML = out.map(d => '<button type="button" class="chip" aria-pressed="false" data-v="' + esc(d.toLocaleDateString('en-US', {weekday: 'short', month: 'short', day: 'numeric'})) + '">' + d.toLocaleDateString('en-US', {weekday: 'short'}) + '<br><b>' + d.getDate() + '</b></button>').join('');
+  }
+}
+/* "Request this" buttons jump to the hero form with the job filled */
+document.addEventListener('click', e => {
+  const b = e.target.closest('.svc-go'); if (!b) return;
+  const f = flows[0]; if (!f) return; f.preset(b.dataset.job);
+  $('#request').scrollIntoView({behavior: still ? 'auto' : 'smooth', block: 'center'});
+});
+
+/* town checker */
+for (const w of $$('.town')) {
+  const inp = $('input', w), out = $('output', w), tags = $$('.tlist span', w);
+  inp.addEventListener('input', () => {
+    const q = inp.value.trim().toLowerCase();
+    tags.forEach(t => t.classList.toggle('hit', q.length > 1 && t.textContent.toLowerCase().includes(q)));
+    if (q.length < 2) { out.textContent = ''; out.className = ''; return; }
+    const hit = tags.find(t => t.textContent.toLowerCase().includes(q));
+    out.textContent = hit ? 'Yes, ' + hit.textContent + ' is on the list.' : "Not on the list, but call to ask. Nearby towns are often covered.";
+    out.className = hit ? 'yes' : 'no';
+  });
+}
+
+/* review slider */
+for (const w of $$('.rv-wrap')) {
+  const row = $('.rv-row', w);
+  const step = d => row.scrollBy({left: d * (row.firstElementChild.getBoundingClientRect().width + 20), behavior: still ? 'auto' : 'smooth'});
+  $$('.rv-nav button', w).forEach(b => b.addEventListener('click', () => step(+b.dataset.d)));
+  if (!still && row.children.length > 3) {
+    let t = setInterval(() => { if (row.scrollLeft + row.clientWidth >= row.scrollWidth - 10) row.scrollTo({left: 0, behavior: 'smooth'}); else step(1); }, 6000);
+    ['pointerdown', 'focusin', 'mouseenter'].forEach(ev => row.addEventListener(ev, () => clearInterval(t), {once: true}));
+  }
+}
+
+/* counters */
+const cnt = $$('[data-count]');
+if (cnt.length && !still && 'IntersectionObserver' in window) {
+  const io2 = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; io2.unobserve(e.target);
+    const el = e.target, raw = el.dataset.count, m = raw.match(/^(\D*)([\d,]+)(.*)$/); if (!m) return;
+    const end = +m[2].replace(/,/g, ''), comma = m[2].includes(','), t0 = performance.now();
+    const tick = t => { const p = Math.min((t - t0) / 1400, 1), v = Math.round(end * (1 - Math.pow(1 - p, 3))); el.textContent = m[1] + (comma ? v.toLocaleString('en-US') : v) + m[3]; if (p < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }), {threshold: .6});
+  cnt.forEach(c => io2.observe(c));
+}
+
+/* gallery lightbox */
+const lb = $('dialog.lb');
+if (lb && lb.showModal) {
+  document.addEventListener('click', e => { const g = e.target.closest('.gi'); if (!g) return; $('img', lb).src = g.dataset.full; $('img', lb).alt = g.dataset.cap; $('p', lb).textContent = g.dataset.cap; lb.showModal(); });
+  $('button', lb).addEventListener('click', () => lb.close());
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+}
+
+/* what's new panel */
+const cb = $('.chg-btn'), cp = $('#chg');
+if (cb) {
+  const set = o => { cp.hidden = !o; cb.setAttribute('aria-expanded', o); };
+  cb.addEventListener('click', () => set(cp.hidden));
+  $('.chg-x').addEventListener('click', () => set(false));
+}
+
+/* nav highlight */
+const links = $$('.mainnav a[href^="#"]');
+if ('IntersectionObserver' in window && links.length) {
+  const io3 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('cur', a.getAttribute('href') === '#' + e.target.id)); }), {rootMargin: '-45% 0px -50% 0px'});
+  $$('main section[id]').forEach(s => io3.observe(s));
+}
+})();
+</script>
+</body></html>
