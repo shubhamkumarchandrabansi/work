@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../app.css">
+<title>Booking and dispatch · concept</title>
+<style>:root{--a:#0891b2}
+.sch{display:grid;grid-template-columns:64px repeat(4,minmax(150px,1fr));overflow-x:auto;border:1px solid var(--ln);border-radius:12px;background:#fff}
+.sch .h{padding:10px;border-bottom:1px solid var(--ln);font-weight:600;display:flex;align-items:center;gap:8px;position:sticky;top:0;background:#fff}
+.tm{font-size:12px;color:var(--mut);padding:4px 8px;height:56px;border-bottom:1px solid #f0f1f4}
+.cl{position:relative;border-left:1px solid #f0f1f4}
+.sl{height:56px;border-bottom:1px solid #f0f1f4;cursor:pointer}.sl:hover{background:var(--a2)}
+.job{position:absolute;left:6px;right:6px;border-radius:8px;padding:6px 8px;font-size:12px;background:var(--a2);border-left:3px solid var(--a);overflow:hidden}
+.job b{display:block;font-size:12.5px}.job.u{background:#fde8e8;border-color:#d92d20}
+.dlg{position:fixed;inset:0;background:rgba(20,23,28,.35);display:none;place-items:center;z-index:5}.dlg.on{display:grid}
+.dlg form{background:#fff;border-radius:12px;padding:18px;width:min(340px,92vw);display:grid;gap:10px}
+.dlg input,.dlg select{font:inherit;font-size:16px;padding:8px;border:1px solid var(--ln);border-radius:8px}
+</style></head><body><div class="app"><aside class="side" id="side"></aside><main class="main">
+<div class="top"><h1>Today · Tuesday</h1><button class="btn">Day</button><button class="btn">Week</button><button class="btn p">Auto-assign</button></div>
+<div class="body"><div class="kpis" id="k"></div><div class="sch" id="sch"></div><p class="mut" style="margin:0">Click an empty slot to add a job.</p></div></main>
+<div class="dlg" id="dlg"><form id="f"><h3>New job</h3><input id="jn" placeholder="Customer name" required><input id="jt" placeholder="Job type" required><select id="ju"><option value="">Normal</option><option value="u">Urgent</option></select><div style="display:flex;gap:8px;justify-content:end"><button type="button" class="btn" id="cx">Cancel</button><button class="btn p">Add job</button></div></form></div></div>
+<script src="../app.js"></script><script>
+{shell({glyph:'D',name:'Dispatch',nav:[['Schedule'],['Jobs',12],['Technicians'],['Customers'],['Invoices']]});demoMarks('Scheduling');
+const T=['Alex M.','Jordan K.','Casey P.','Riley S.'],H=[8,9,10,11,12,13,14,15,16];
+const J=[[0,8,2,'Maria Gomez','Furnace repair',''],[0,11,1.5,'Lee Park','AC tune-up',''],[1,9,1,'Tom Hale','Leak under sink','u'],[1,13,3,'Oak Lane Realty','Unit turnover',''],[2,8,1.5,'Priya Nair','Thermostat install',''],[2,12,2,'Ana Silva','No hot water','u'],[3,10,2.5,'Cedar Bistro','Kitchen hood check',''],[3,14,1,'Sam Lee','Estimate visit','']];
+const draw=()=>{let h='<div class="h"></div>'+T.map((t,i)=>`<div class="h">${av(t,i)}${t}</div>`).join('');
+ h+=`<div>${H.map(x=>`<div class="tm">${x>12?x-12:x} ${x>=12?'PM':'AM'}</div>`).join('')}</div>`;
+ h+=T.map((t,c)=>`<div class="cl">${H.map(x=>`<div class="sl" data-c="${c}" data-h="${x}"></div>`).join('')}${J.filter(j=>j[0]==c).map(j=>`<div class="job ${j[5]}" style="top:${(j[1]-8)*56+3}px;height:${j[2]*56-6}px"><b>${esc(j[3])}</b>${esc(j[4])}</div>`).join('')}</div>`).join('');
+ $('#sch').innerHTML=h;
+ $('#k').innerHTML=[['Jobs today',J.length,'4 technicians'],['Urgent',J.filter(j=>j[5]).length,'slotted first'],['Booked hours',J.reduce((a,j)=>a+j[2],0)+'h','of 36h'],['Drive time saved','1h 40m','route-ordered']].map(k=>`<div class="card kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="d">${k[2]}</div></div>`).join('');};
+draw();let pick=null;
+$('#sch').addEventListener('click',e=>{const s=e.target.closest('.sl');if(!s)return;pick=[+s.dataset.c,+s.dataset.h];$('#dlg').classList.add('on');$('#jn').focus();});
+$('#cx').addEventListener('click',()=>$('#dlg').classList.remove('on'));
+$('#f').addEventListener('submit',e=>{e.preventDefault();J.push([pick[0],pick[1],1,$('#jn').value,$('#jt').value,$('#ju').value]);$('#f').reset();$('#dlg').classList.remove('on');draw();});}
+</script></body></html>

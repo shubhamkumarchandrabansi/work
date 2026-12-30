@@ -1,4 +1,330 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Shubham Kumar Chandrabansi</title><meta name="robots" content="noindex">
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font:17px/1.5 system-ui,sans-serif;background:#fff;color:#1b1e21}main{padding:24px;max-width:520px}h1{font-size:30px;margin:0 0 8px}p{margin:0;color:#5a6168}</style></head>
-<body><main><h1>Shubham Kumar Chandrabansi</h1><p>I build websites that answer the phone for you.</p></main></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shubham Kumar Chandrabansi · Websites and automation</title>
+<meta name="claude:search" content="A dark, futuristic one-page portfolio for a freelance developer. It opens with an animated network of the software products he builds, then a filterable grid of ten interactive software UI concepts based on 2026 product trends, such as an AI receptionist, agent operations, automation builder, CRM and analytics, followed by a now-and-next roadmap, his process and contact. Similar to a product studio portfolio.">
+<meta name="description" content="Shubham Kumar Chandrabansi designs and builds websites, plus the automation behind them, for businesses and for agencies as a white-label partner.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,500..800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0f13;--bg2:#14171d;--line:#262b34;--ink:#eceae4;--dim:#9aa0aa;--acc:#ff6a3d;--sky:#7fb6ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-stretch:120%;line-height:1.05;margin:0;letter-spacing:-.01em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+header.top{position:sticky;top:0;z-index:20;background:rgba(13,15,19,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Archivo;font-weight:700;font-stretch:115%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mark i{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--acc);color:#14100e;font-style:normal;font-size:14px;font-weight:800;flex:none}
+nav.links{display:flex;gap:22px;font-size:15px}
+nav.links a{text-decoration:none;color:var(--dim)}nav.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--ink);text-decoration:none;font-weight:600;font-size:15px;background:none;color:var(--ink);cursor:pointer;font-family:inherit;white-space:nowrap;flex:none}
+.btn.solid{background:var(--acc);border-color:var(--acc);color:#16100c}
+.btn:hover{transform:translateY(-1px)}.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+@media(max-width:760px){nav.links{display:none}}
+@media(max-width:480px){.mark span{display:none}}
+
+.hero{position:relative;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;min-height:min(92vh,820px);padding-block:56px}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 78% 45%,rgba(255,106,61,.13),transparent 70%),radial-gradient(40% 50% at 10% 90%,rgba(127,182,255,.08),transparent 70%);pointer-events:none}
+.who{color:var(--dim);font-size:16px;margin:0 0 18px;display:flex;align-items:center;gap:10px}
+.who b{color:var(--ink);font-weight:600}
+.dot{width:9px;height:9px;border-radius:50%;background:#5be38b;box-shadow:0 0 0 4px rgba(91,227,139,.16);flex:none}
+.hero h1{font-size:clamp(44px,6.6vw,88px);font-weight:800;line-height:.98}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.lede{font-size:clamp(17px,1.5vw,19px);color:#c9c7c1;max-width:34em;margin:22px 0 30px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.globe{position:relative;aspect-ratio:1;width:100%;max-width:580px;justify-self:end;margin:0}
+.globe canvas{width:100%;height:100%;display:block}
+.globe figcaption{position:absolute;left:0;right:0;bottom:-6px;text-align:center;color:var(--dim);font-size:14px}
+.ping{position:absolute;pointer-events:none;transform:translate(-50%,-140%);background:var(--ink);color:#111;font-size:13px;font-weight:600;padding:4px 10px;border-radius:6px;white-space:nowrap;opacity:0;transition:opacity .2s}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;min-height:0}.globe{justify-self:center;max-width:420px;margin-top:8px}}
+
+section{padding:clamp(64px,9vw,112px) 0;border-bottom:1px solid var(--line)}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 40px;margin-bottom:36px}
+.head h2{font-size:clamp(32px,4vw,50px);font-weight:800;max-width:14em}
+.head p{color:var(--dim);max-width:30em;margin:0}
+
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.filters button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--dim);font:500 15px "IBM Plex Sans",sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#121318}
+.filters span{opacity:.6;margin-left:6px;font-size:13px}
+
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.card{grid-column:span 2;position:relative;display:flex;flex-direction:column;text-decoration:none;background:var(--bg2);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:border-color .25s,transform .25s}
+.card.wide{grid-column:span 3}
+.card:hover{border-color:#47505e;transform:translateY(-3px)}
+.shot{position:relative;aspect-ratio:16/10;overflow:hidden;background:#1b1f27}
+.card.wide .shot{aspect-ratio:16/9}
+.shot iframe{position:absolute;top:0;left:0;width:1280px;height:800px;border:0;transform-origin:0 0;transform:scale(var(--k,.3));pointer-events:none;background:#f5f6f8;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.card:hover .shot iframe{transform:scale(calc(var(--k,.3)*1.04))}
+.shot::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);pointer-events:none}
+.bar{position:absolute;top:10px;left:10px;right:10px;display:flex;align-items:center;gap:6px;background:rgba(10,12,16,.72);backdrop-filter:blur(6px);border-radius:8px;padding:6px 10px;font-size:13px;color:#cfd3da}
+.bar s{width:7px;height:7px;border-radius:50%;background:#59606b;text-decoration:none;flex:none}
+.bar u{text-decoration:none;margin-left:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{z-index:1}
+.cat{font:600 13px "IBM Plex Sans";padding:3px 10px;border-radius:999px;background:#232833;color:var(--sky);align-self:flex-start}
+.meta{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.meta h3{font-size:19px;font-weight:700;font-stretch:112%}
+.meta p{margin:0;color:var(--dim);font-size:15px}
+.meta .why{font-size:14px;color:#c9c7c1}
+.meta .go{margin-top:auto;padding-top:12px;font-size:15px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:8px}
+.meta .go b{color:var(--acc);transition:transform .25s}
+.card:hover .go b{transform:translateX(4px)}
+.note{color:var(--dim);font-size:14px;margin-top:26px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card,.card.wide{grid-column:span 1}.card.wide .shot{aspect-ratio:16/10}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.about .big{font:800 clamp(30px,3.6vw,46px)/1.1 Archivo,sans-serif;font-stretch:118%;margin:0}
+.about .big em{font-style:normal;color:var(--acc)}
+.about .txt p{margin:0 0 16px;color:#cfccc5;font-size:17.5px}
+.about .txt p:first-child{font-size:20px;color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:34px}
+.facts div{background:var(--bg2);padding:20px}
+.facts b{display:block;font:800 clamp(28px,3vw,40px)/1 Archivo,sans-serif;font-stretch:118%;color:var(--ink)}
+.facts span{color:var(--dim);font-size:14px}
+.does{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.does span{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14.5px;color:#d8d5cf;background:var(--bg2)}
+@media(max-width:860px){.about{grid-template-columns:1fr}.facts{grid-template-columns:1fr}}
+.shows{display:grid;gap:clamp(56px,8vw,110px)}
+.show{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.show:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}
+.show:nth-child(even) .frame{order:2}
+.frame{position:relative;display:block;border-radius:18px;overflow:hidden;border:1px solid #2d333d;background:#1b1f27;box-shadow:0 30px 80px -30px var(--glow),0 0 0 1px rgba(255,255,255,.03);transition:transform .4s}
+.frame:hover{transform:translateY(-4px)}
+.frame .chrome{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#171a21;border-bottom:1px solid #2d333d;font-size:13px;color:#9aa0aa}
+.frame .chrome s{width:9px;height:9px;border-radius:50%;background:#3a414c;flex:none}
+.frame .chrome u{text-decoration:none;margin-left:8px}
+.frame .vp{position:relative;aspect-ratio:16/10;overflow:hidden}
+.frame iframe{position:absolute;top:0;left:0;width:1280px;height:800px;border:0;transform-origin:0 0;transform:scale(var(--k,.5));pointer-events:none;background:#f5f6f8}
+.sx .num{font:600 14px "IBM Plex Sans";color:var(--dim)}
+.sx h3{font-size:clamp(28px,3vw,40px);font-weight:800;margin:10px 0 12px}
+.sx p{color:#c9c7c1;margin:0 0 16px;font-size:17px}
+.sx ul{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:9px}
+.sx li{display:flex;gap:10px;color:#d8d5cf}.sx li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c);margin-top:9px;flex:none}
+.more{margin-top:clamp(56px,7vw,90px);border-top:1px solid var(--line);padding-top:28px}
+.more h3{font-size:22px;font-weight:700;margin-bottom:6px}
+.more>p{color:var(--dim);margin:0 0 14px}
+.ml{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.ml a{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:17px}
+.ml a span{color:var(--dim);font-size:15px}.ml a:hover{color:var(--acc)}
+@media(max-width:860px){.show,.show:nth-child(even){grid-template-columns:1fr}.show:nth-child(even) .frame{order:0}.ml{grid-template-columns:1fr}}
+.road{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.lane{border:1px solid var(--line);border-radius:20px;padding:26px;background:var(--bg2);position:relative;overflow:hidden}
+.lane h3{font-size:24px;font-weight:800;display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:6px}
+.lane>p{color:var(--dim);margin:0 0 20px}
+.tag{font:600 13px "IBM Plex Sans";padding:4px 10px;border-radius:999px;background:#253247;color:var(--sky)}
+.lane.now .tag{background:#3a1f15;color:var(--acc)}
+.item{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.item svg{width:44px;height:44px}
+.item h4{margin:0 0 2px;font-size:17px;font-weight:600}
+.item p{margin:0;color:var(--dim);font-size:15px}
+.lane.next::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(127,182,255,.07) 50%,transparent 60%);background-size:250% 100%;animation:sweep 6s linear infinite;pointer-events:none}
+@keyframes sweep{from{background-position:120% 0}to{background-position:-120% 0}}
+@media(max-width:860px){.road{grid-template-columns:1fr}}
+
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.step{padding:26px 22px 0 0;border-top:2px solid var(--line);position:relative}
+.step::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.step h3{font-size:20px;font-weight:700;font-stretch:112%;margin-bottom:8px}
+.step p{margin:0;color:var(--dim);font-size:15px}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr;row-gap:34px}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+
+.contact{background:var(--acc);color:#15100c;border:0}
+.contact h2{font-size:clamp(34px,5vw,64px);font-weight:800;max-width:13em}
+.contact p{max-width:34em;font-size:18px;margin:20px 0 28px;color:#2a1a12}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.mail a.addr{font:700 clamp(18px,2.4vw,28px)/1.2 Archivo,sans-serif;font-stretch:112%;color:#15100c;text-decoration-thickness:2px;text-underline-offset:6px;overflow-wrap:anywhere}
+.contact .btn{border-color:#15100c;color:#15100c}
+footer{padding:28px 0;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.lane.next::after{animation:none}.card,.shot img.ph,.btn{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="mark" href="#top"><i>SK</i><span>Shubham Kumar Chandrabansi</span></a>
+  <nav class="links"><a href="#about">About</a><a href="#work">Work</a><a href="#next">Services</a><a href="#how">How I work</a></nav>
+  <a class="btn solid" href="#contact">Start a project</a>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+  <div>
+    <p class="who"><span class="dot"></span><span><b>Shubham Kumar Chandrabansi</b> · freelance developer · open to new projects</span></p>
+    <h1>I build the <em>software</em> that runs a modern business.</h1>
+    <p class="lede">AI receptionists, agent dashboards, CRMs, booking tools and automations, plus the websites in front of them. I build for businesses directly, and white-label for agencies in the US, UK, UAE and Australia.</p>
+    <div class="ctas"><a class="btn solid" href="#work">See the work</a><a class="btn" href="#contact">Get in touch</a></div>
+  </div>
+  <figure class="globe" id="globe">
+    <canvas id="gl" role="img" aria-label="Animated network of the software products I build, connected to a business at the center"></canvas>
+    <div class="ping" id="ping"></div>
+    <figcaption>Every node is a product below. Point at one to find it.</figcaption>
+  </figure>
+</div></div>
+
+<section id="about"><div class="wrap about">
+  <div class="rv"><p class="big">Hi, I'm Shubham. I turn the messy parts of running a business into <em>software that just works</em>.</p>
+    <div class="does"><span>Web apps</span><span>AI agents</span><span>Voice and chat assistants</span><span>CRMs and dashboards</span><span>Workflow automation</span><span>Websites</span><span>White-label for agencies</span></div></div>
+  <div class="txt rv">
+    <p>I'm a freelance developer who designs and builds web apps, AI tools and automations for small businesses and for the agencies that serve them.</p>
+    <p>Most of my work starts with one question: where does this business lose time or customers? A missed call, a lead nobody followed up, a quote that sat in a notebook. Then I build the piece of software that closes that gap, and I make it look good enough that people actually use it.</p>
+    <p>I've rebuilt dozens of websites for local businesses in the US as working samples, always from their own logos, photos and details, and the ten products below are concept builds of the tools I'm taking on next.</p>
+    <p>Agencies can hand me overflow work under their own brand. Businesses can come to me directly. Either way you see a clickable version before you commit to anything, and you get one person who designs, builds and launches it.</p>
+  </div>
+  <div class="facts rv" style="grid-column:1/-1"><div><b>10</b><span>working software concepts you can click through below</span></div><div><b>White-label</b><span>your agency's brand on the work, my build behind it</span></div><div><b>1</b><span>person from first sketch to launch, so nothing gets lost in handoffs</span></div></div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <div class="head rv">
+    <h2>Selected software work</h2>
+    <p>Product concepts drawn from the fastest-growing software categories of 2026. Every screen below is live: open one and click around.</p>
+  </div>
+  <div class="shows" id="grid"></div>
+  <div class="more rv"><h3>More concepts</h3><p>Four more working screens from the same set.</p><div class="ml" id="ml"></div></div>
+  <p class="note">These are concept builds with sample data, made to show what I can build. Product names and numbers are invented, and none of these are paid client projects.</p>
+</div></section>
+
+<section id="next"><div class="wrap">
+  <div class="head rv">
+    <h2>What I build now, and what comes next</h2>
+    <p>The products above are where I am today. Here is what I take on now, and where the work is heading.</p>
+  </div>
+  <div class="road">
+    <div class="lane now rv">
+      <h3>Now <span class="tag">Available today</span></h3>
+      <p>Work I take on for businesses and agencies.</p>
+      <div id="now"></div>
+    </div>
+    <div class="lane next rv">
+      <h3>Next <span class="tag">Where this is going</span></h3>
+      <p>Tools I'm building toward for small teams.</p>
+      <div id="nxt"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="head rv">
+    <h2>How I work</h2>
+    <p>You see a working version before you commit to anything.</p>
+  </div>
+  <div class="steps rv" id="steps"></div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <h2>Have a product or a process to build?</h2>
+  <p>Tell me about your business or your agency's backlog. I'll reply with ideas, a clickable sample, and a clear price.</p>
+  <div class="mail">
+    <a class="addr" href="mailto:shubhamkumarchandrabansi@gmail.com">shubhamkumarchandrabansi@gmail.com</a>
+    <button class="btn" id="copy" type="button">Copy email</button>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Shubham Kumar Chandrabansi · Websites, software and automation</span><span>Concept builds with sample data</span></div></footer>
+
+<script>
+{
+const P=[
+ {s:'receptionist',n:'AI voice receptionist',c:'AI',f:1,d:'Answers every call in about a second, books the job into the calendar and texts back anyone it missed.',b:['Live call transcript with the details it captured','Missed calls get a text reply within seconds','One click sends the lead to the CRM']},
+ {s:'agents',n:'AI agent operations',c:'AI',f:1,d:'A control room for the AI agents a business runs: what each one is doing, what it costs and what needs a human to approve.',b:['Switch each agent on or off','Live run log as work happens','Approvals queue for risky steps']},
+ {s:'pipeline',n:'Lead pipeline CRM',c:'Growth',f:1,d:'Every lead in one board, scored by AI, moving from first contact to won.',b:['Drag leads between stages','Totals update as deals move','AI score on every lead']},
+ {s:'automation',n:'Workflow automation builder',c:'Automation',f:1,d:'A visual flow that takes a missed call all the way to a booked job and a ping on the owner\'s phone.',b:['Press Run a test to watch each step light up','Branches for urgent and normal jobs','Log of every step in the run']},
+ {s:'analytics',n:'Business analytics',c:'Growth',f:1,d:'Leads, booked jobs and revenue on one screen, with where the leads came from.',b:['Switch between 7, 30 and 90 days','Lead and booking trend chart','Top pages by conversion']},
+ {s:'helpdesk',n:'Support inbox with AI drafts',c:'AI',f:1,d:'Every ticket opens with a reply already drafted from the help articles. A person reads it and presses send.',b:['Drafts appear as you open a ticket','Shows which article it used','Write again for a fresh draft']},
+ {s:'dispatch',n:'Booking and dispatch',c:'Operations'},
+ {s:'reviews',n:'Review request automation',c:'Automation'},
+ {s:'portal',n:'Client onboarding portal',c:'Operations'},
+ {s:'ai-spend',n:'AI spend tracker',c:'AI'}
+];
+const CC={AI:'#ff6a3d',Automation:'#7fb6ff',Growth:'#5be38b',Operations:'#e9c46a'};
+const esc=x=>String(x).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const grid=document.getElementById('grid');
+const url=p=>`software/${p.s}/index.html`;
+const F=P.filter(p=>p.f);
+grid.innerHTML=F.map((p,i)=>`<article class="show rv" data-s="${p.s}" style="--glow:${CC[p.c]}66;--c:${CC[p.c]}">
+ <a class="frame" href="${url(p)}" target="_blank" rel="noopener" aria-label="Open ${esc(p.n)}"><div class="chrome"><s></s><s></s><s></s><u>${esc(p.n)}</u></div><div class="vp"><iframe src="${url(p)}?embed=1" loading="lazy" tabindex="-1" aria-hidden="true" title=""></iframe></div></a>
+ <div class="sx"><span class="num">${p.c} · concept ${i+1} of ${F.length}</span><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><ul>${p.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="btn solid" href="${url(p)}" target="_blank" rel="noopener">Open the live UI →</a></div></article>`).join('');
+document.getElementById('ml').innerHTML=P.filter(p=>!p.f).map(p=>`<a href="${url(p)}" target="_blank" rel="noopener" data-s="${p.s}">${esc(p.n)}<span>${p.c} →</span></a>`).join('');
+const fit=()=>grid.querySelectorAll('.vp').forEach(s=>s.style.setProperty('--k',(s.clientWidth/1280).toFixed(4)));
+const sro=new ResizeObserver(fit);sro.observe(grid);
+const ic={
+ site:'<path d="M8 12h28v20H8zM8 17h28M12 14.5h1M15 14.5h1" fill="none" stroke="#ff6a3d" stroke-width="1.8"/>',
+ agency:'<circle cx="16" cy="18" r="5" fill="none" stroke="#ff6a3d" stroke-width="1.8"/><circle cx="29" cy="18" r="5" fill="none" stroke="#ff6a3d" stroke-width="1.8"/><path d="M7 33c1-5 5-8 9-8s8 3 9 8M20 33c1-5 5-8 9-8s8 3 9 8" fill="none" stroke="#ff6a3d" stroke-width="1.8"/>',
+ form:'<path d="M11 9h22v26H11zM15 16h14M15 21h14M15 26h8" fill="none" stroke="#ff6a3d" stroke-width="1.8"/>',
+ call:'<path d="M13 9l5 1 2 7-3 2a16 16 0 0 0 8 8l2-3 7 2 1 5c-1 2-3 3-5 3C19 34 10 25 10 14c0-2 1-4 3-5z" fill="none" stroke="#7fb6ff" stroke-width="1.8"/>',
+ flow:'<circle cx="11" cy="22" r="3.5" fill="none" stroke="#7fb6ff" stroke-width="1.8"/><circle cx="33" cy="12" r="3.5" fill="none" stroke="#7fb6ff" stroke-width="1.8"/><circle cx="33" cy="32" r="3.5" fill="none" stroke="#7fb6ff" stroke-width="1.8"/><path d="M14.5 21l15-8M14.5 23l15 8" stroke="#7fb6ff" stroke-width="1.8"/>',
+ dash:'<path d="M9 34V10M9 34h26M15 29v-8M21 29V15M27 29v-11M33 29v-5" fill="none" stroke="#7fb6ff" stroke-width="1.8"/>'
+};
+const row=(k,h,p)=>`<div class="item"><svg viewBox="0 0 44 44" aria-hidden="true">${ic[k]}</svg><div><h4>${h}</h4><p>${p}</p></div></div>`;
+document.getElementById('now').innerHTML=[
+ ['dash','Dashboards, CRMs and internal tools','Custom software around how your team already works, not the other way round.'],
+ ['agency','White-label builds for agencies','Overflow design and development under your brand, delivered on your timeline.'],
+ ['site','Websites and booking flows','Fast sites with forms and booking that land straight in your CRM.']
+].map(r=>row(...r)).join('');
+document.getElementById('nxt').innerHTML=[
+ ['call','AI voice and chat agents','Agents that answer, qualify and book, with a person approving anything risky.'],
+ ['flow','Agent workflows across your tools','Quotes, invoices, reminders and follow-ups that move on their own.'],
+ ['form','AI cost and quality controls','Budgets, logs and checks so AI features stay cheap and safe as they grow.']
+].map(r=>row(...r)).join('');
+document.getElementById('steps').innerHTML=[
+ ['I learn how you work','A short call about your tools, your team and what costs you time.'],
+ ['I build a working sample','A clickable version with your real flow, not a static mockup.'],
+ ['You review it','We change what you want until it fits how you work.'],
+ ['We launch','I set it live, connect your tools and hand over everything.']
+].map(([h,p])=>`<div class="step"><h3>${h}</h3><p>${p}</p></div>`).join('');
+
+const cp=document.getElementById('copy');
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('shubhamkumarchandrabansi@gmail.com');cp.textContent='Copied';}catch(e){cp.textContent='Select the address to copy';}setTimeout(()=>cp.textContent='Copy email',2200);});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* product network */
+const cv=document.getElementById('gl'),ctx=cv.getContext('2d'),ping=document.getElementById('ping');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,hover=null,ang=0,nodes=[];
+const links=[[0,2],[2,3],[3,6],[0,4],[5,1],[1,9],[7,3],[8,4],[2,7],[5,8]];
+const pulses=Array.from({length:14},(_,i)=>({e:i%(P.length+links.length),t:(i*.137)%1,v:.004+((i*7)%5)*.001}));
+function size(){const w=cv.clientWidth;if(!w)return;const D=Math.min(devicePixelRatio||1,2);W=w;cv.width=w*D;cv.height=w*D;ctx.setTransform(D,0,0,D,0,0);}
+const ro=new ResizeObserver(()=>{size();draw()});ro.observe(cv);
+function place(){const c=W/2;nodes=P.map((p,i)=>{const a=ang+i/P.length*Math.PI*2,r=W*(.33+.07*Math.sin(i*1.7)),tz=Math.sin(a)*.5+.5;
+ return{x:c+Math.cos(a)*r,y:c+Math.sin(a)*r*.62,z:tz,p}});}
+function seg(k){if(k<P.length){const n=nodes[k];return[{x:W/2,y:W/2},n]}const l=links[k-P.length];return[nodes[l[0]],nodes[l[1]]];}
+function draw(){if(!W)return;place();ctx.clearRect(0,0,W,W);const c=W/2;
+ for(let r=1;r<=3;r++){ctx.beginPath();ctx.ellipse(c,c,W*.14*r,W*.14*r*.62,0,0,7);ctx.strokeStyle=`rgba(127,182,255,${.05+.03*r})`;ctx.lineWidth=1;ctx.stroke();}
+ for(let k=0;k<P.length+links.length;k++){const[a,b]=seg(k);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=k<P.length?'rgba(236,234,228,.12)':'rgba(127,182,255,.13)';ctx.stroke();}
+ pulses.forEach(q=>{const[a,b]=seg(q.e);const x=a.x+(b.x-a.x)*q.t,y=a.y+(b.y-a.y)*q.t;ctx.beginPath();ctx.arc(x,y,2.2,0,7);ctx.fillStyle='rgba(255,170,130,.9)';ctx.fill();});
+ const g=ctx.createRadialGradient(c,c,0,c,c,W*.09);g.addColorStop(0,'rgba(255,106,61,.55)');g.addColorStop(1,'rgba(255,106,61,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(c,c,W*.09,0,7);ctx.fill();
+ ctx.beginPath();ctx.arc(c,c,W*.035,0,7);ctx.fillStyle='#ff6a3d';ctx.fill();
+ ctx.font=`600 ${Math.max(11,W*.024)}px "IBM Plex Sans",sans-serif`;ctx.textAlign='center';ctx.fillStyle='#eceae4';ctx.fillText('Your business',c,c+W*.07);
+ [...nodes].sort((a,b)=>a.z-b.z).forEach(n=>{const h=hover===n.p,r=(5+5*n.z)*(h?1.5:1);
+  ctx.beginPath();ctx.arc(n.x,n.y,r+5,0,7);ctx.fillStyle=CC[n.p.c]+'22';ctx.fill();
+  ctx.beginPath();ctx.arc(n.x,n.y,r,0,7);ctx.fillStyle=CC[n.p.c];ctx.globalAlpha=.55+.45*n.z;ctx.fill();ctx.globalAlpha=1;
+  if(n.z>.55||h){ctx.font=`500 ${Math.max(10,W*.021)}px "IBM Plex Sans",sans-serif`;ctx.fillStyle=`rgba(236,234,228,${h?1:.35+.5*n.z})`;ctx.fillText(n.p.n,n.x,n.y-r-8);}});
+ const s=hover&&nodes.find(n=>n.p===hover);
+ if(s){ping.style.left=(s.x/W*100)+'%';ping.style.top=(s.y/W*100)+'%';ping.textContent=hover.c+' · '+hover.n;ping.style.opacity=1;}else ping.style.opacity=0;}
+function loop(){if(!still){if(!hover)ang+=.0016;pulses.forEach(q=>{q.t+=q.v;if(q.t>1){q.t=0;q.e=(q.e+7)%(P.length+links.length)}});}draw();requestAnimationFrame(loop);}
+const xy=e=>{const b=cv.getBoundingClientRect();return[(e.clientX-b.left)*W/b.width,(e.clientY-b.top)*W/b.height]};
+cv.addEventListener('pointermove',e=>{const[x,y]=xy(e);let best=null,bd=22;nodes.forEach(n=>{const d=Math.hypot(n.x-x,n.y-y);if(d<bd){bd=d;best=n.p}});hover=best;cv.style.cursor=best?'pointer':'default';});
+cv.addEventListener('pointerleave',()=>{hover=null});
+cv.addEventListener('click',()=>{if(hover){const c=document.querySelector(`#work [data-s="${hover.s}"]`);if(c)c.scrollIntoView({behavior:still?'auto':'smooth',block:'center'});}});
+document.getElementById('work').addEventListener('pointerover',e=>{const c=e.target.closest('[data-s]');hover=c?P.find(p=>p.s===c.dataset.s):null;});
+document.getElementById('work').addEventListener('pointerleave',()=>{hover=null});
+size();requestAnimationFrame(loop);
+}
+</script>
+
+</body>
+</html>

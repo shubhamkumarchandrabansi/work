@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../app.css">
+<title>Support inbox with AI drafts · concept</title>
+<style>:root{--a:#475569}
+.ib{display:grid;grid-template-columns:320px minmax(0,1fr);gap:16px;align-items:start}
+.tk{padding:12px;border-bottom:1px solid #f0f1f4;cursor:pointer}.tk.on{background:#f1f5f9;border-radius:10px}.tk .s{font-weight:600}.tk .m{font-size:12px;color:var(--mut);display:flex;gap:6px;align-items:center;margin-top:4px}
+.msg{background:#f8fafc;border:1px solid var(--ln);border-radius:10px;padding:12px;margin-bottom:12px}
+.draft{border:1.5px solid #2563eb;border-radius:10px;padding:12px;background:#f5f9ff}
+.draft .h{display:flex;align-items:center;gap:8px;font-size:12px;color:#1d4ed8;font-weight:600;margin-bottom:8px}
+.draft textarea{width:100%;border:0;background:transparent;font:inherit;font-size:16px;min-height:110px;resize:vertical}
+.typing::after{content:"▍";animation:pulse 1s infinite}
+@media(max-width:1000px){.ib{grid-template-columns:1fr}}
+</style></head><body><div class="app"><aside class="side" id="side"></aside><main class="main">
+<div class="top"><h1>Inbox</h1><input class="search" placeholder="Search tickets"><button class="btn">Macros</button><button class="btn p">New ticket</button></div>
+<div class="body"><div class="kpis" id="k"></div><div class="ib"><div class="card" style="padding:8px" id="ls"></div>
+<div class="card"><h3 id="sub"></h3><div class="msg" id="msg"></div><div class="draft"><div class="h"><span class="dotl live" style="background:#2563eb"></span>AI draft, based on your help articles <span class="mut" id="src" style="font-weight:400"></span></div><textarea id="dr" aria-label="Reply draft"></textarea></div>
+<div style="display:flex;gap:8px;justify-content:end;margin-top:12px"><button class="btn" id="re">Write again</button><button class="btn p" id="sd">Send reply</button></div></div></div></div></main></div>
+<script src="../app.js"></script><script>
+{shell({glyph:'H',name:'Helpdesk',nav:[['Inbox',4],['Assigned to me'],['Help articles'],['Customers'],['Reports']]});demoMarks('AI agents');
+$('#k').innerHTML=[['Open tickets','23','4 urgent'],['First reply time','3 min','was 4 hours'],['Replies drafted by AI','71%','you approve each one'],['Customer rating','4.7','sample']].map(k=>`<div class="card kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="d">${k[2]}</div></div>`).join('');
+const T=[['Can I change my booking time?','Maria Gomez','Booking','y','Hi, I booked for Tuesday 1 PM but something came up. Can we move it to Thursday morning?','Hi Maria, no problem. I have moved you to Thursday, 9 to 11 AM. You will get a new confirmation text shortly. Thanks for letting us know.','Rescheduling policy'],
+ ['Invoice shows the wrong amount','Dan Rhodes','Billing','r','My invoice says $480 but the quote was $420. Can you check?','Hi Dan, thanks for flagging this. You are right, the quote was $420. I have corrected the invoice and sent the updated copy to your email.','Quotes and invoices'],
+ ['Do you service tankless heaters?','Priya Nair','Pre-sale','b','We have a tankless water heater. Do you work on those?','Hi Priya, yes, we service and repair most tankless models. A standard service visit is about an hour. Would you like me to find you a time this week?','Services list'],
+ ['Thanks!','Lee Park','Other','g','Just wanted to say the tech was great today.','Thank you Lee, that is great to hear. I will pass it on to the team.','None']];
+let cur=0,tm=null;
+const type=t=>{clearInterval(tm);const d=$('#dr');d.value='';d.classList.add('typing');let i=0;if(matchMedia('(prefers-reduced-motion: reduce)').matches){d.value=t;return}tm=setInterval(()=>{d.value=t.slice(0,i+=3);if(i>=t.length){clearInterval(tm);d.value=t}},18);};
+const show=i=>{cur=i;const t=T[i];$$('.tk').forEach((e,j)=>e.classList.toggle('on',j==i));$('#sub').textContent=t[0];$('#msg').innerHTML=`<b>${esc(t[1])}</b><br>${esc(t[4])}`;$('#src').textContent='· source: '+t[6];$('#sd').textContent='Send reply';type(t[5]);};
+$('#ls').innerHTML=T.map((t,i)=>`<div class="tk" data-i="${i}"><div class="s">${esc(t[0])}</div><div class="m">${esc(t[1])} <span class="pill ${t[3]}">${t[2]}</span></div></div>`).join('');
+$('#ls').addEventListener('click',e=>{const t=e.target.closest('.tk');if(t)show(+t.dataset.i)});
+$('#re').addEventListener('click',()=>type(T[cur][5]));$('#sd').addEventListener('click',e=>e.target.textContent='Sent (demo)');show(0);}
+</script></body></html>

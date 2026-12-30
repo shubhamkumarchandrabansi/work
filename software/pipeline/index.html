@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../app.css">
+<title>Lead pipeline CRM · concept</title>
+<style>:root{--a:#7c3aed}
+.board{display:grid;grid-template-columns:repeat(4,minmax(220px,1fr));gap:14px;overflow-x:auto;align-items:start}
+.col{background:#eef0f3;border-radius:12px;padding:10px;min-height:380px}.col.over{outline:2px dashed var(--a)}
+.col h3{display:flex;justify-content:space-between;font-size:13px;margin:4px 4px 10px}.col h3 span{color:var(--mut);font-weight:500}
+.ld{background:#fff;border:1px solid var(--ln);border-radius:10px;padding:10px;margin-bottom:8px;cursor:grab}
+.ld .n{font-weight:600}.ld .r{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:12px;color:var(--mut)}
+.score{font-weight:600;color:var(--a)}
+</style></head><body><div class="app"><aside class="side" id="side"></aside><main class="main">
+<div class="top"><h1>Pipeline</h1><input class="search" placeholder="Search leads"><button class="btn">Filters</button><button class="btn p">Add lead</button></div>
+<div class="body"><div class="kpis" id="k"></div><div class="board" id="bd"></div><p class="mut" style="margin:0">Drag a lead to move it between stages.</p></div></main></div>
+<script src="../app.js"></script><script>
+{shell({glyph:'P',name:'Pipeline',nav:[['Pipeline'],['Contacts'],['Tasks',4],['Emails'],['Reports']]});demoMarks('CRM');
+const S=['New','Contacted','Quote sent','Won'];
+const L=[['Harbor Dental','Website + booking',4200,0,92],['Oak Lane Realty','Landing pages',1800,0,71],['Lumen Yoga','Membership site',2600,1,64],['Northpeak Agency','White-label build',6500,1,88],['Cedar Bistro','Online ordering',2200,2,77],['Vale Motors','Lead form automation',1500,2,58],['Bright Smiles Kids','Website redesign',3100,3,95],['Mesa Movers','Quote calculator',2400,3,80]];
+const fm=v=>'$'+v.toLocaleString('en-US');
+const render=()=>{$('#bd').innerHTML=S.map((s,i)=>{const l=L.filter(x=>x[3]==i);return `<div class="col" data-s="${i}"><h3>${s}<span>${l.length} · ${fm(l.reduce((a,x)=>a+x[2],0))}</span></h3>${l.map(x=>`<div class="ld" draggable="true" data-n="${esc(x[0])}"><div class="n">${esc(x[0])}</div><div class="mut">${esc(x[1])}</div><div class="r"><span>${fm(x[2])}</span><span class="score">AI score ${x[4]}</span></div></div>`).join('')}</div>`}).join('');
+ const won=L.filter(x=>x[3]==3).reduce((a,x)=>a+x[2],0),open=L.filter(x=>x[3]<3).reduce((a,x)=>a+x[2],0);
+ $('#k').innerHTML=[['Open pipeline',fm(open),'across '+L.filter(x=>x[3]<3).length+' leads'],['Won this month',fm(won),L.filter(x=>x[3]==3).length+' deals'],['Avg. reply time','14 min','AI drafts first reply'],['Win rate','38%','sample']].map(k=>`<div class="card kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="d">${k[2]}</div></div>`).join('');};
+render();let drag=null;
+$('#bd').addEventListener('dragstart',e=>{drag=e.target.dataset.n;e.dataTransfer.setData('text/plain',drag)});
+$('#bd').addEventListener('dragover',e=>{const c=e.target.closest('.col');if(c){e.preventDefault();$$('.col').forEach(x=>x.classList.toggle('over',x===c))}});
+$('#bd').addEventListener('drop',e=>{const c=e.target.closest('.col');if(!c||!drag)return;e.preventDefault();L.find(x=>x[0]==drag)[3]=+c.dataset.s;drag=null;render();});
+$('#bd').addEventListener('dragend',()=>$$('.col').forEach(x=>x.classList.remove('over')));}
+</script></body></html>

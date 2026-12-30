@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../app.css"><title>AI agent operations · concept</title>
+<style>:root{--a:#2563eb}
+.ag{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.a .h{display:flex;align-items:center;gap:8px;margin-bottom:8px}.a .h b{font-size:15px}
+.sw{margin-left:auto;width:38px;height:22px;border-radius:99px;background:#d1d5db;border:0;position:relative}.sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:var(--a)}.sw.on::after{left:19px}
+.mini{display:flex;gap:16px;font-size:12px;color:var(--mut)}.mini b{display:block;color:var(--ink);font-size:16px}
+.spark{height:34px;display:flex;align-items:end;gap:2px;margin-top:10px}.spark i{flex:1;background:color-mix(in srgb,var(--a) 35%,#fff);border-radius:2px}
+#log tr.new{background:#eef4ff;transition:background 1.5s}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#334155}
+@media(max-width:1000px){.ag{grid-template-columns:1fr}}
+</style></head><body><div class="app"><aside class="side" id="side"></aside><main class="main">
+<div class="top"><h1>Agents</h1><input class="search" placeholder="Search runs"><button class="btn">Run history</button><button class="btn p">New agent</button></div>
+<div class="body"><div class="kpis" id="k"></div><div class="ag" id="ag"></div>
+<div class="card"><h3><span class="dotl live"></span>Live run log</h3><div style="overflow-x:auto"><table><thead><tr><th>Time</th><th>Agent</th><th>Step</th><th>Tokens</th><th>Status</th></tr></thead><tbody id="log"></tbody></table></div></div></div>
+</main></div>
+<script src="../app.js"></script><script>
+{shell({glyph:'A',name:'Agent Ops',nav:[['Agents',5],['Runs'],['Tools'],['Guardrails'],['Spend']]});demoMarks('AI agents');
+const A=[['Lead qualifier','Reads new form leads, scores them, books calls',1,412,'98%'],['Invoice chaser','Sends polite reminders on overdue invoices',1,86,'100%'],['Review replier','Drafts replies to new Google reviews for approval',1,57,'96%'],['Inbox triage','Sorts support mail and drafts answers',1,233,'94%'],['Quote writer','Turns site visit notes into a priced quote',0,0,'n/a'],['Schedule fixer','Moves jobs when a tech calls in sick',1,9,'100%']];
+$('#k').innerHTML=[['Runs today','797','+12% vs last week'],['Success rate','97.1%','4 need review'],['Human approvals','11','waiting on you'],['Spend today','$4.82','under $10 budget']].map(k=>`<div class="card kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="d">${k[2]}</div></div>`).join('');
+$('#ag').innerHTML=A.map((a,i)=>`<div class="card a"><div class="h"><b>${a[0]}</b><span class="pill ${a[2]?'g':''}">${a[2]?'Running':'Paused'}</span><button class="sw ${a[2]?'on':''}" aria-label="Turn ${a[0]} on or off"></button></div><div class="mut" style="font-size:13px;min-height:40px">${a[1]}</div><div class="mini"><span><b>${a[3]}</b>runs today</span><span><b>${a[4]}</b>success</span></div><div class="spark">${Array.from({length:24},(_,j)=>`<i style="height:${a[2]?10+((j*37+i*11)%90):4}%"></i>`).join('')}</div></div>`).join('');
+$('#ag').addEventListener('click',e=>{const s=e.target.closest('.sw');if(!s)return;s.classList.toggle('on');const p=s.previousElementSibling,on=s.classList.contains('on');p.textContent=on?'Running':'Paused';p.className='pill '+(on?'g':'');});
+const steps=['read form lead','score lead 0 to 100','check calendar','book call','draft reply','send reminder','classify email','wait for approval'];
+const st=[['Done','g'],['Done','g'],['Done','g'],['Needs review','y'],['Retrying','b']];
+let n=0;const add=()=>{const a=A[n%A.length];if(!a[2]){n++;return add();}const s=st[(n*3)%st.length],d=new Date();
+ const tr=document.createElement('tr');tr.className='new';tr.innerHTML=`<td class="code">${d.toTimeString().slice(0,8)}</td><td>${a[0]}</td><td class="mut">${steps[(n*5)%steps.length]}</td><td class="code">${(n*733)%2400+120}</td><td><span class="pill ${s[1]}">${s[0]}</span></td>`;
+ $('#log').prepend(tr);setTimeout(()=>tr.classList.remove('new'),60);while($('#log').children.length>8)$('#log').lastChild.remove();n++;};
+for(let i=0;i<8;i++)add();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(add,2200);}
+</script></body></html>

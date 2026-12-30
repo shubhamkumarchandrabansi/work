@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../app.css">
+<title>Business analytics · concept</title>
+<style>:root{--a:#d6336c}
+.g2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}
+.seg{display:inline-flex;border:1px solid var(--ln);border-radius:8px;overflow:hidden}.seg button{border:0;background:#fff;padding:7px 12px;min-height:36px}.seg button.on{background:var(--a);color:#fff}
+#ch{width:100%;height:260px;display:block}
+.br{display:grid;grid-template-columns:110px minmax(0,1fr) 44px;align-items:center;gap:10px;margin:9px 0;font-size:13px}.br i{height:10px;border-radius:5px;background:var(--a);display:block}
+@media(max-width:1000px){.g2{grid-template-columns:1fr}}
+</style></head><body><div class="app"><aside class="side" id="side"></aside><main class="main">
+<div class="top"><h1>Overview</h1><div class="seg" id="seg"><button data-d="7">7 days</button><button data-d="30" class="on">30 days</button><button data-d="90">90 days</button></div><button class="btn p">Export</button></div>
+<div class="body"><div class="kpis" id="k"></div><div class="g2"><div class="card"><h3>Leads and booked jobs</h3><svg id="ch"></svg></div><div class="card"><h3>Where leads come from</h3><div id="src"></div></div></div>
+<div class="card"><h3>Top pages</h3><div style="overflow-x:auto"><table><thead><tr><th>Page</th><th>Visits</th><th>Leads</th><th>Conversion</th></tr></thead><tbody id="tp"></tbody></table></div></div></div></main></div>
+<script src="../app.js"></script><script>
+{shell({glyph:'I',name:'Insights',nav:[['Overview'],['Leads'],['Campaigns'],['Pages'],['Goals']]});demoMarks('Reports');
+let D=30;const rnd=s=>{let x=Math.sin(s)*10000;return x-Math.floor(x)};
+const series=d=>Array.from({length:d},(_,i)=>{const l=Math.round(8+6*Math.sin(i/4)+rnd(i+d)*7+i*.12);return[l,Math.round(l*(.32+rnd(i*3)*.12))]});
+const draw=()=>{const s=series(D),svg=$('#ch'),W=svg.clientWidth||600,H=260,p=28,mx=Math.max(...s.map(x=>x[0]))*1.15;
+ const X=i=>p+i*(W-p*2)/(s.length-1),Y=v=>H-p-v/mx*(H-p*2);
+ const line=k=>s.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+','+Y(v[k]).toFixed(1)).join('');
+ let g='';for(let t=0;t<=4;t++){const v=mx*t/4,y=Y(v);g+=`<line x1="${p}" x2="${W-p}" y1="${y}" y2="${y}" stroke="#eef0f3"/><text x="2" y="${y+4}" font-size="11" fill="#6b7280">${Math.round(v)}</text>`}
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ svg.innerHTML=g+`<path d="${line(0)} L${X(s.length-1)},${H-p} L${p},${H-p}Z" fill="#d6336c" opacity=".08"/><path d="${line(0)}" fill="none" stroke="#d6336c" stroke-width="2.2"/><path d="${line(1)}" fill="none" stroke="#14171c" stroke-width="2" stroke-dasharray="4 4"/><text x="${W-p}" y="${Y(s.at(-1)[0])-8}" text-anchor="end" font-size="12" fill="#d6336c">Leads</text><text x="${W-p}" y="${Y(s.at(-1)[1])+16}" text-anchor="end" font-size="12" fill="#14171c">Booked</text>`;
+ const L=s.reduce((a,x)=>a+x[0],0),B=s.reduce((a,x)=>a+x[1],0);
+ $('#k').innerHTML=[['Leads',L,'+18% vs previous'],['Booked jobs',B,Math.round(B/L*100)+'% of leads'],['Revenue booked','$'+(B*340).toLocaleString('en-US'),'avg. $340 a job'],['Cost per lead','$'+(9.8-D/50).toFixed(2),'ads plus tools']].map(k=>`<div class="card kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="d">${k[2]}</div></div>`).join('');
+ const S=[['Google search',41],['Google Maps',27],['Referrals',14],['Facebook',10],['Direct',8]];
+ $('#src').innerHTML=S.map(x=>`<div class="br"><span>${x[0]}</span><i style="width:${x[1]/41*100}%"></i><span class="mut">${x[1]}%</span></div>`).join('');
+ $('#tp').innerHTML=[['/ (home)',4120,92],['/emergency-repair',1880,77],['/pricing',1410,31],['/book',990,64]].map(r=>{const v=Math.round(r[1]*D/30),l=Math.round(r[2]*D/30);return `<tr><td>${r[0]}</td><td>${v.toLocaleString('en-US')}</td><td>${l}</td><td>${(l/v*100).toFixed(1)}%</td></tr>`}).join('');};
+const ro=new ResizeObserver(draw);ro.observe($('#ch'));
+$('#seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#seg button').forEach(x=>x.classList.toggle('on',x===b));D=+b.dataset.d;draw();});}
+</script></body></html>

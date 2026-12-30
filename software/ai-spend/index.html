@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../app.css">
+<title>AI spend tracker · concept</title>
+<style>:root{--a:#0f766e}
+.g2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+.bars{display:flex;align-items:end;gap:6px;height:220px;padding-top:10px}.bars div{flex:1;display:flex;flex-direction:column;justify-content:end;gap:2px;height:100%}
+.bars i{display:block;border-radius:3px 3px 0 0}.bars span{font-size:11px;color:var(--mut);text-align:center}
+.lg{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--mut);margin-top:10px}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.bud{height:12px;border-radius:6px;background:#eef0f3;overflow:hidden;margin:8px 0}.bud i{display:block;height:100%;background:var(--a)}
+input[type=range]{width:100%;accent-color:var(--a);height:44px}
+</style></head><body><div class="app"><aside class="side" id="side"></aside><main class="main">
+<div class="top"><h1>AI spend</h1><span class="pill b">This month</span><button class="btn">Alerts</button><button class="btn p">Set budget</button></div>
+<div class="body"><div class="kpis" id="k"></div><div class="g2"><div class="card"><h3>Daily cost by feature</h3><div class="bars" id="bars"></div><div class="lg" id="lg"></div></div>
+<div class="card"><h3>Monthly budget</h3><div class="mut" id="bt"></div><div class="bud"><i id="bf"></i></div><label class="mut" for="bg" style="font-size:13px">Budget: <b id="bv"></b></label><input type="range" id="bg" min="100" max="1000" step="25" value="400"><h3 style="margin-top:12px">Biggest spenders</h3><table><tbody id="tp"></tbody></table></div></div></div></main></div>
+<script src="../app.js"></script><script>
+{shell({glyph:'$',name:'Spend Watch',nav:[['Overview'],['Features'],['Models'],['Keys'],['Alerts',1]]});demoMarks('AI agents');
+const F=[['Support replies','#0f766e'],['Lead scoring','#2563eb'],['Call summaries','#ca8a04'],['Quote drafts','#d6336c']];
+const days=Array.from({length:14},(_,i)=>F.map((_,j)=>+(2+Math.abs(Math.sin(i*.7+j))*6+j).toFixed(2)));
+const mx=Math.max(...days.map(d=>d.reduce((a,b)=>a+b)));
+$('#bars').innerHTML=days.map((d,i)=>`<div>${d.map((v,j)=>`<i style="height:${v/mx*88}%;background:${F[j][1]}"></i>`).reverse().join('')}<span>${i+1}</span></div>`).join('');
+$('#lg').innerHTML=F.map(f=>`<span><i style="background:${f[1]}"></i>${f[0]}</span>`).join('');
+const tot=days.flat().reduce((a,b)=>a+b),fm=v=>'$'+v.toFixed(2);
+$('#k').innerHTML=[['Spent so far',fm(tot),'14 days'],['Forecast',fm(tot/14*31),'for the month'],['Cost per support reply','$0.011','down 22% after caching'],['Requests','48,210','sample']].map(k=>`<div class="card kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="d">${k[2]}</div></div>`).join('');
+const by=F.map((f,j)=>[f[0],days.reduce((a,d)=>a+d[j],0)]).sort((a,b)=>b[1]-a[1]);
+$('#tp').innerHTML=by.map(r=>`<tr><td>${r[0]}</td><td style="text-align:right">${fm(r[1])}</td></tr>`).join('');
+const bud=()=>{const b=+$('#bg').value,f=tot/14*31;$('#bv').textContent='$'+b;$('#bf').style.width=Math.min(100,tot/b*100)+'%';$('#bt').textContent=f>b?`Forecast ${fm(f)} goes over budget. An alert will fire at 80%.`:`Forecast ${fm(f)} stays under budget.`;};
+$('#bg').addEventListener('input',bud);bud();}
+</script></body></html>

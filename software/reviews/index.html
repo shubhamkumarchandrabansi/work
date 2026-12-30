@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../app.css">
+<title>Review request automation · concept</title>
+<style>:root{--a:#ca8a04}
+.g3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 300px;gap:16px;align-items:start}
+.fun{display:grid;gap:8px}.fun div{display:grid;grid-template-columns:110px minmax(0,1fr) 40px;align-items:center;gap:10px;font-size:13px}.fun i{height:26px;border-radius:6px;background:var(--a);display:block}
+.st{display:grid;grid-template-columns:30px minmax(0,1fr) 34px;gap:8px;align-items:center;font-size:13px;margin:6px 0}.st i{height:8px;border-radius:4px;background:#f5b80b;display:block}
+textarea{width:100%;font:inherit;font-size:16px;border:1px solid var(--ln);border-radius:8px;padding:10px;min-height:120px;resize:vertical}
+.ph{background:#14171c;border-radius:28px;padding:14px;max-width:280px;margin:auto}.scr{background:#f1f3f5;border-radius:18px;min-height:300px;padding:14px;display:flex;flex-direction:column;justify-content:end}
+.sms{background:#e9e9eb;border-radius:16px;padding:9px 12px;font-size:13px;white-space:pre-wrap}
+.rv{padding:10px 0;border-bottom:1px solid #f0f1f4}.rv b{color:#ca8a04}
+@media(max-width:1100px){.g3{grid-template-columns:1fr}}
+</style></head><body><div class="app"><aside class="side" id="side"></aside><main class="main">
+<div class="top"><h1>Review requests</h1><span class="pill g">Auto-send on job complete</span><button class="btn p">Send a request</button></div>
+<div class="body"><div class="kpis" id="k"></div><div class="g3">
+<div class="card"><h3>This month</h3><div class="fun" id="fun"></div><h3 style="margin-top:18px">Star ratings</h3><div id="stars"></div></div>
+<div class="card"><h3>Message template</h3><textarea id="tpl">Hi {first_name}, thanks for choosing us today. Would you leave a quick review? It takes 30 seconds: {review_link}</textarea><p class="mut" style="font-size:13px">Low ratings go to a private feedback form first, so you can fix the problem.</p><h3>Latest reviews</h3><div id="rv"></div></div>
+<div class="ph"><div class="scr"><div class="sms" id="sms"></div></div></div></div></div></main></div>
+<script src="../app.js"></script><script>
+{shell({glyph:'S',name:'Stars',nav:[['Requests'],['Reviews',3],['Templates'],['Feedback'],['Settings']]});demoMarks('Automation');
+$('#k').innerHTML=[['Requests sent','148','after each job'],['Reviews left','61','41% reply rate'],['Average rating','4.8','up from 4.3'],['Private feedback','5','fixed before posting']].map(k=>`<div class="card kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="d">${k[2]}</div></div>`).join('');
+const F=[['Sent',148],['Opened',112],['Clicked',74],['Reviewed',61]];
+$('#fun').innerHTML=F.map(f=>`<div><span>${f[0]}</span><i style="width:${f[1]/148*100}%"></i><span class="mut">${f[1]}</span></div>`).join('');
+$('#stars').innerHTML=[[5,49],[4,9],[3,2],[2,1],[1,0]].map(s=>`<div class="st"><span>${s[0]}★</span><i style="width:${s[1]/49*100}%"></i><span class="mut">${s[1]}</span></div>`).join('');
+$('#rv').innerHTML=[['Maria G.','Came the same day and explained everything.'],['Dan R.','Fair price, clean work.'],['Priya N.','Booked by text in two minutes.']].map(r=>`<div class="rv"><b>★★★★★</b> ${esc(r[0])}<div class="mut">${esc(r[1])}</div></div>`).join('');
+const up=()=>{$('#sms').textContent=$('#tpl').value.replace('{first_name}','Maria').replace('{review_link}','review link');};
+$('#tpl').addEventListener('input',up);up();}
+</script></body></html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../app.css"><title>AI receptionist console · concept</title>
+<style>:root{--a:#0f9d7a}
+.split{display:grid;grid-template-columns:330px minmax(0,1fr) 280px;gap:16px;align-items:start}
+.call{display:flex;gap:10px;padding:10px;border-radius:10px;cursor:pointer;border:1px solid transparent}
+.call:hover{background:#f7f8fa}.call.on{background:var(--a2);border-color:color-mix(in srgb,var(--a) 30%,#fff)}
+.call .n{font-weight:600}.call .t{font-size:12px;color:var(--mut)}.call .r{margin-left:auto;text-align:right;font-size:12px}
+.tr{display:flex;flex-direction:column;gap:10px;max-height:430px;overflow:auto}
+.b{max-width:78%;padding:9px 12px;border-radius:12px;background:#f1f3f5}.b.ai{align-self:flex-end;background:var(--a);color:#fff}
+.b small{display:block;opacity:.7;font-size:11px;margin-bottom:2px}
+.wave{display:flex;gap:3px;align-items:center;height:28px}.wave i{width:3px;background:var(--a);border-radius:2px;animation:w 1s infinite ease-in-out}
+@keyframes w{50%{transform:scaleY(.3)}}
+dl{margin:0;display:grid;gap:8px}dt{font-size:12px;color:var(--mut)}dd{margin:0;font-weight:500}
+@media(max-width:1100px){.split{grid-template-columns:1fr}}
+</style></head><body><div class="app"><aside class="side" id="side"></aside><main class="main">
+<div class="top"><h1>Calls</h1><span class="pill g"><span class="dotl live"></span>Agent answering</span><input class="search" placeholder="Search calls"><button class="btn p">Call settings</button></div>
+<div class="body"><div class="kpis" id="k"></div>
+<div class="split"><div class="card"><h3>Today</h3><div id="list"></div></div>
+<div class="card"><div style="display:flex;align-items:center;gap:12px;margin-bottom:12px"><h3 style="margin:0" id="who"></h3><div class="wave" id="wv"></div><span class="mut" id="dur" style="margin-left:auto"></span></div><div class="tr" id="tr"></div></div>
+<div class="card"><h3>Captured details</h3><dl id="det"></dl><div style="display:grid;gap:8px;margin-top:16px"><button class="btn p" id="book">Book the job</button><button class="btn">Send to CRM</button></div></div></div></div>
+</main></div>
+<script src="../app.js"></script><script>
+{shell({glyph:'R',name:'Receptionist',nav:[['Calls',3],['Bookings'],['Scripts'],['Phone numbers'],['Reports']]});demoMarks('Calls');
+const C=[
+ {n:'Maria Gomez',t:'9:42 AM',d:'2:14',tag:['Booked','g'],i:'No heat, upstairs unit',det:{Issue:'Furnace not starting',Address:'Sample St, unit 4',Urgency:'Today',Slot:'Tue 1 to 3 PM'},tr:[['c','Hi, our heat went out last night.'],['ai','Sorry about that. I can get a technician out today. Is it the whole house or one room?'],['c','Upstairs only. The furnace clicks but no flame.'],['ai','Got it. I have 1 to 3 PM open today. Shall I book it?'],['c','Yes please.'],['ai','Booked. You will get a text with the tech name and arrival window.']]},
+ {n:'Dan Rhodes',t:'9:05 AM',d:'1:02',tag:['Quote','b'],i:'Panel upgrade question',det:{Issue:'200A panel upgrade',Address:'Not given',Urgency:'This month',Slot:'Callback requested'},tr:[['c','How much for a panel upgrade?'],['ai','It depends on the house. I can set up a free estimate visit. What works for you?'],['c','Just have someone call me.'],['ai','Done. Someone will call you back this afternoon.']]},
+ {n:'Unknown caller',t:'8:31 AM',d:'0:00',tag:['Texted back','y'],i:'Missed while on another call',det:{Issue:'Unknown',Address:'Not given',Urgency:'Unknown',Slot:'Waiting for reply'},tr:[['ai','Hi, this is the front desk. Sorry we missed you. What can we help with?'],['c','Leak under the kitchen sink'],['ai','Thanks. I can send someone tomorrow morning. What is the address?']]},
+ {n:'Priya Nair',t:'Yesterday',d:'3:40',tag:['Booked','g'],i:'AC tune-up for two units',det:{Issue:'Seasonal tune-up x2',Address:'Sample Ave',Urgency:'Flexible',Slot:'Fri 9 to 11 AM'},tr:[['c','I want both AC units serviced before summer.'],['ai','Happy to. Friday 9 to 11 is open. Does that work?'],['c','Perfect.']]}];
+$('#k').innerHTML=[['Calls answered','38','all of them'],['Jobs booked','14','37% of calls'],['Missed calls texted','6','within 10 sec'],['Avg. answer time','1.2s','no hold music']].map(k=>`<div class="card kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="d">${k[2]}</div></div>`).join('');
+$('#wv').innerHTML=Array.from({length:14},(_,i)=>`<i style="height:${8+((i*7)%20)}px;animation-delay:${i*.07}s"></i>`).join('');
+const show=i=>{const c=C[i];$$('.call').forEach((e,j)=>e.classList.toggle('on',j==i));$('#who').textContent=c.n;$('#dur').textContent=c.d;
+ $('#tr').innerHTML=c.tr.map(([w,s])=>`<div class="b ${w}"><small>${w=='ai'?'Agent':esc(c.n.split(' ')[0])}</small>${esc(s)}</div>`).join('');
+ $('#det').innerHTML=Object.entries(c.det).map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');$('#book').textContent=c.tag[0]=='Booked'?'Booked':'Book the job';};
+$('#list').innerHTML=C.map((c,i)=>`<div class="call" data-i="${i}">${av(c.n,i)}<div><div class="n">${esc(c.n)}</div><div class="t">${esc(c.i)}</div></div><div class="r">${c.t}<br><span class="pill ${c.tag[1]}">${c.tag[0]}</span></div></div>`).join('');
+$('#list').addEventListener('click',e=>{const c=e.target.closest('.call');if(c)show(+c.dataset.i)});
+$('#book').addEventListener('click',e=>{e.target.textContent='Booked';});show(0);}
+</script></body></html>
