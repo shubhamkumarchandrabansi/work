@@ -1,0 +1,14 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>check</title>
+<script type="importmap">{"imports":{"three":"../lib/three.module.min.js","three/addons/":"../lib/addons/"}}</script></head>
+<body><pre id="o">start</pre><canvas id="c" style="width:600px;height:400px"></canvas>
+<script>const o=document.getElementById('o');const L=m=>o.textContent+='\n'+m;
+try{const c=document.createElement('canvas');L('webgl2: '+!!c.getContext('webgl2'));const d=document.createElement('canvas');L('webgl1: '+!!d.getContext('webgl'))}catch(e){L('ctx err '+e)}
+addEventListener('error',e=>L('ERR '+e.message+' '+(e.filename||'')+':'+e.lineno));addEventListener('unhandledrejection',e=>L('REJ '+(e.reason&&e.reason.stack||e.reason)));</script>
+<script type="module">
+const o=document.getElementById('o');const L=m=>o.textContent+='\n'+m;
+try{const E=await import('../lib/engine.js');L('engine loaded');
+ for(const k of ['ring','watch','silk','petals','pearls']){try{const r=E.hero(document.getElementById('c'),{kind:k,opts:{}});L(k+': '+(r?'ok':'null'));if(r){r.setAnimationLoop(null)}}catch(e){L(k+' FAIL '+e.message+' | '+(e.stack||'').split('\n').slice(0,3).join(' / '))}}
+}catch(e){L('import FAIL '+e.message)}
+document.addEventListener('glready',()=>L('glready fired'));
+setTimeout(()=>L('nogl class: '+document.documentElement.className),1500);
+</script></body></html>
