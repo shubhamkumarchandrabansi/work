@@ -3,7 +3,7 @@
 <title>EXOTICAR · Exotic cars &amp; limousines, New York</title>
 <meta name="claude:search" content="Sample homepage for an exotic car and limousine service in Manhattan. Cinematic night skyline with red and white light trails and a glossy black supercar rolling in. Luxury car service website.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Michroma&family=Syncopate:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>:root{--bg:#0d0d10;--ink:#eeeef0;--muted:#9a9aa2;--acc:#e10600;--accink:#fff;--acc2:#ff3b30;--dark:#030306;--darkink:#f2f2f4;--rule:#ffffff1c;--btnink:#fff;--herobg:#030306;--velvet:linear-gradient(180deg,#030409,#0d1424 60%,#2a1a2e);--fd:'Syncopate',sans-serif;--fw:'Michroma',sans-serif;--fb:'Inter',sans-serif;--dw:700;--wls:.22em;--wms:clamp(18px,2vw,24px);--emst:normal}body{color-scheme:dark}
+<style>:root{--bg:#0d0d10;--ink:#eeeef0;--muted:#9a9aa2;--acc:#e10600;--accink:#fff;--acc2:#ff3b30;--dark:#030306;--darkink:#f2f2f4;--rule:#ffffff1c;--btnink:#fff;--herobg:#030306;--velvet:linear-gradient(180deg,#030409,#0d1424 60%,#2a1a2e);--fd:'Syncopate',sans-serif;--fw:'Michroma',sans-serif;--fb:'Inter',sans-serif;--dw:700;--wls:.22em;--wms:clamp(18px,2vw,24px);--emst:normal;--phfb:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20360%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22/%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23cfd6e2%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238b94a8%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon%20points%3D%2230%2C150%20125%2C70%20275%2C70%20370%2C150%20200%2C340%22%20fill%3D%22url%28%23g%29%22/%3E%3Cpath%20d%3D%22M30%20150%20L370%20150%20M125%2070%20L90%20150%20L200%20340%20L160%20150%20L162%2070%20M275%2070%20L310%20150%20L200%20340%20L240%20150%20L238%2070%20M200%2070%20L200%20150%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.6%22%20fill%3D%22none%22/%3E%3C/svg%3E")}body{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 var(--fb);overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -48,6 +48,15 @@ body.ready .loader{opacity:0;visibility:hidden}
 .hero .gl.on{opacity:1}
 .hero .fb{position:absolute;inset:0;z-index:-2;display:grid;place-items:center;opacity:0;transition:opacity 1s}
 html.nogl .hero .fb{opacity:1}
+.hero:not(.center) .fb{justify-items:end;padding-right:8vw}.hero.center .fb{align-items:start;padding-top:13vh}
+.fb svg{width:min(36vw,420px);height:auto;filter:drop-shadow(0 40px 70px #000a);animation:fbf 7s ease-in-out infinite}
+@keyframes fbf{50%{transform:translateY(-14px) rotate(2deg)}}
+.satin{position:absolute;inset:0;background:linear-gradient(112deg,var(--s1) 0%,var(--s2) 14%,var(--s1) 26%,var(--s3) 40%,var(--s2) 52%,var(--s1) 63%,var(--s3) 78%,var(--s2) 88%,var(--s1) 100%);background-size:260% 260%;animation:sat 16s ease-in-out infinite alternate}
+.satin::after{content:"";position:absolute;inset:0;background:linear-gradient(68deg,transparent 30%,#ffffff14 45%,transparent 60%);background-size:220% 220%;animation:sat 11s ease-in-out infinite alternate-reverse}
+@keyframes sat{from{background-position:0% 40%}to{background-position:100% 60%}}
+html.nogl .ph img{display:none}
+html.nogl .ph{background-image:var(--phfb),var(--velvet);background-repeat:no-repeat;background-position:center;background-size:46% auto,cover}
+html.nogl .intro .orb{background:var(--velvet)}
 .hero .vig{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 50%,#0008 100%),linear-gradient(180deg,#0006,transparent 22%,transparent 55%,#000a)}
 .hero .ht{padding-bottom:clamp(56px,8vh,96px);position:relative}
 .hero h1{font-size:clamp(54px,9.2vw,152px);line-height:.94;max-width:10.5em}
